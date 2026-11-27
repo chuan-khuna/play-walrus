@@ -1,0 +1,12 @@
+[
+  { "slug": "alpha", "question": "Name alpha" },
+  { "slug": "bravo", "question": "Name bravo" },
+  { "slug": "charlie", "question": "Name charlie" },
+  { "slug": "delta", "question": "Name delta" },
+  { "slug": "echo", "question": "Name echo" },
+  { "slug": "foxtrot", "question": "Name foxtrot" },
+  { "slug": "golf", "question": "Name golf" },
+  { "slug": "hotel", "question": "Name hotel" },
+  { "slug": "india", "question": "Name india" },
+  { "slug": "juliet", "question": "Name juliet" }
+]

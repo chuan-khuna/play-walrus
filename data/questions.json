@@ -1,0 +1,418 @@
+[
+  {
+    "slug": "programming-language",
+    "question": "Name a programming language"
+  },
+  {
+    "slug": "esoteric-or-historic-language",
+    "question": "Name an esoteric, historical or niche programming language"
+  },
+  {
+    "slug": "python-stdlib-module",
+    "question": "Name a Python standard library module or submodule"
+  },
+  {
+    "slug": "python-builtin",
+    "question": "Name something built into Python: a built-in function, type, exception, keyword or dunder"
+  },
+  {
+    "slug": "pypi-package",
+    "question": "Name a package on PyPI"
+  },
+  {
+    "slug": "npm-package",
+    "question": "Name a package on npm"
+  },
+  {
+    "slug": "rust-crate",
+    "question": "Name a Rust crate or standard library item"
+  },
+  {
+    "slug": "go-module",
+    "question": "Name a Go standard library package or popular Go module"
+  },
+  {
+    "slug": "java-library",
+    "question": "Name a Java library, framework or JDK class"
+  },
+  {
+    "slug": "dotnet-library",
+    "question": "Name a .NET or C# library, namespace or class"
+  },
+  {
+    "slug": "ruby-gem",
+    "question": "Name a Ruby gem or Ruby standard library item"
+  },
+  {
+    "slug": "php-package",
+    "question": "Name a PHP package, framework or built-in function"
+  },
+  {
+    "slug": "cpp-library",
+    "question": "Name a C or C++ library, standard header or standard library function"
+  },
+  {
+    "slug": "mobile-library",
+    "question": "Name an Android, iOS, Kotlin or Swift library or framework"
+  },
+  {
+    "slug": "javascript-library",
+    "question": "Name a JavaScript or TypeScript library or framework"
+  },
+  {
+    "slug": "web-framework",
+    "question": "Name a web framework in any language"
+  },
+  {
+    "slug": "css-feature",
+    "question": "Name a CSS property, selector, function or at-rule"
+  },
+  {
+    "slug": "web-api",
+    "question": "Name a browser Web API or DOM interface"
+  },
+  {
+    "slug": "ui-library",
+    "question": "Name a CSS framework, UI component library or design system"
+  },
+  {
+    "slug": "build-tool",
+    "question": "Name a build tool, bundler or task runner"
+  },
+  {
+    "slug": "online-dev-service",
+    "question": "Name a website or online service developers use"
+  },
+  {
+    "slug": "frontend-term",
+    "question": "Name a frontend or web development term"
+  },
+  {
+    "slug": "backend-term",
+    "question": "Name a backend or distributed systems concept"
+  },
+  {
+    "slug": "javascript-builtin",
+    "question": "Name a JavaScript built-in method, property or global"
+  },
+  {
+    "slug": "linux-command",
+    "question": "Name a Linux or Unix command"
+  },
+  {
+    "slug": "git-command-or-option",
+    "question": "Name a git command, subcommand or option"
+  },
+  {
+    "slug": "cli-tool",
+    "question": "Name a command-line tool on any OS"
+  },
+  {
+    "slug": "code-editor",
+    "question": "Name a code editor, IDE or editor plugin"
+  },
+  {
+    "slug": "vscode-extension",
+    "question": "Name a VS Code extension"
+  },
+  {
+    "slug": "vim-neovim",
+    "question": "Name a Vim or Neovim plugin, command or option"
+  },
+  {
+    "slug": "package-manager",
+    "question": "Name a package manager, build system or dependency tool"
+  },
+  {
+    "slug": "code-quality-tool",
+    "question": "Name a testing, linting, formatting or type-checking tool"
+  },
+  {
+    "slug": "devops-tool",
+    "question": "Name a DevOps, CI/CD or infrastructure tool"
+  },
+  {
+    "slug": "cloud-native-term",
+    "question": "Name a Docker, Kubernetes or cloud-native term, resource or project"
+  },
+  {
+    "slug": "debugging-tool",
+    "question": "Name a debugger, profiler or performance tool"
+  },
+  {
+    "slug": "security-tool",
+    "question": "Name a security, pentesting or cryptography tool or library"
+  },
+  {
+    "slug": "data-tool",
+    "question": "Name a data engineering, analytics or data science tool or library"
+  },
+  {
+    "slug": "ml-ai-name",
+    "question": "Name a machine learning or AI tool, library, model or company"
+  },
+  {
+    "slug": "game-dev-tool",
+    "question": "Name a game development or graphics tool, engine or library"
+  },
+  {
+    "slug": "operating-system",
+    "question": "Name an operating system or Linux distribution"
+  },
+  {
+    "slug": "developer-saas",
+    "question": "Name a developer-focused product or platform"
+  },
+  {
+    "slug": "aws-service",
+    "question": "Name an AWS service or feature"
+  },
+  {
+    "slug": "azure-gcp-service",
+    "question": "Name an Azure or Google Cloud service or feature"
+  },
+  {
+    "slug": "database",
+    "question": "Name a database, data store or query language"
+  },
+  {
+    "slug": "sql-term",
+    "question": "Name a SQL keyword, function or concept"
+  },
+  {
+    "slug": "infrastructure-software",
+    "question": "Name a piece of infrastructure software such as a queue, cache, proxy or search engine"
+  },
+  {
+    "slug": "network-protocol",
+    "question": "Name a network protocol or standard"
+  },
+  {
+    "slug": "file-format",
+    "question": "Name a file extension or file format"
+  },
+  {
+    "slug": "programmer-error",
+    "question": "Name an error, exception or status message programmers see in any language"
+  },
+  {
+    "slug": "web-protocol-term",
+    "question": "Name an HTTP header, status code, MIME type or web standard"
+  },
+  {
+    "slug": "crypto-term",
+    "question": "Name a cryptographic algorithm, hash, cipher or security term"
+  },
+  {
+    "slug": "os-internals-term",
+    "question": "Name a Linux kernel, systemd or operating system internals term"
+  },
+  {
+    "slug": "hardware-term",
+    "question": "Name a CPU, instruction, hardware or computer architecture term"
+  },
+  {
+    "slug": "open-source-project",
+    "question": "Name an open source project"
+  },
+  {
+    "slug": "algorithm",
+    "question": "Name an algorithm"
+  },
+  {
+    "slug": "data-structure",
+    "question": "Name a data structure or collection type in any language"
+  },
+  {
+    "slug": "design-pattern",
+    "question": "Name a design pattern, architectural pattern or software principle"
+  },
+  {
+    "slug": "cs-term",
+    "question": "Name a computer science term or concept"
+  },
+  {
+    "slug": "software-acronym",
+    "question": "Name a tech or software acronym"
+  },
+  {
+    "slug": "engineering-practice",
+    "question": "Name a software engineering practice, methodology or process term"
+  },
+  {
+    "slug": "math-for-devs",
+    "question": "Name a mathematical or theory concept programmers use"
+  },
+  {
+    "slug": "language-feature",
+    "question": "Name a programming language feature or concept"
+  },
+  {
+    "slug": "compiler-runtime-term",
+    "question": "Name a compiler, interpreter or language runtime term or project"
+  },
+  {
+    "slug": "concurrency-term",
+    "question": "Name a concurrency, parallelism or async term or primitive"
+  },
+  {
+    "slug": "language-keyword",
+    "question": "Name a keyword, reserved word or built-in function in any programming language"
+  },
+  {
+    "slug": "famous-developer",
+    "question": "Name a famous programmer, computer scientist or tech founder"
+  },
+  {
+    "slug": "tech-company",
+    "question": "Name a tech company or startup"
+  },
+  {
+    "slug": "programming-book",
+    "question": "Name a book, paper, RFC or talk programmers know"
+  },
+  {
+    "slug": "computing-history",
+    "question": "Name a historic computer, product or milestone in computing history"
+  },
+  {
+    "slug": "dev-community",
+    "question": "Name a developer conference, community, website or newsletter"
+  },
+  {
+    "slug": "programmer-jargon",
+    "question": "Name a programmer joke, meme, slang or jargon term"
+  },
+  {
+    "slug": "software-product",
+    "question": "Name a piece of software or app of any kind"
+  },
+  {
+    "slug": "hardware-product",
+    "question": "Name a consumer tech or hardware product or brand"
+  },
+  {
+    "slug": "library-any",
+    "question": "Name a software library or framework in any language"
+  },
+  {
+    "slug": "open-source-license",
+    "question": "Name a software license, legal term or open source governance term"
+  },
+  {
+    "slug": "shell-concept",
+    "question": "Name a shell scripting feature, builtin, variable or syntax"
+  },
+  {
+    "slug": "regex-text",
+    "question": "Name a text-processing, regex, encoding or Unicode term or tool"
+  },
+  {
+    "slug": "git-hosting-workflow",
+    "question": "Name a version control or code collaboration term, tool or platform"
+  },
+  {
+    "slug": "api-concept",
+    "question": "Name an API, web service or integration technology, standard or product"
+  },
+  {
+    "slug": "auth-security-term",
+    "question": "Name an authentication, authorization or web security term, attack or standard"
+  },
+  {
+    "slug": "testing-term",
+    "question": "Name a software testing concept, technique or term"
+  },
+  {
+    "slug": "architecture-term",
+    "question": "Name a software architecture, system design or scalability term"
+  },
+  {
+    "slug": "observability-tool",
+    "question": "Name a monitoring, logging, tracing or observability tool or term"
+  },
+  {
+    "slug": "browser-devtool",
+    "question": "Name a browser, browser feature or browser developer tool"
+  },
+  {
+    "slug": "low-code-no-code",
+    "question": "Name a no-code, low-code, automation or productivity tool developers use"
+  },
+  {
+    "slug": "embedded-iot",
+    "question": "Name an embedded, IoT, robotics or electronics platform, board or component"
+  },
+  {
+    "slug": "blockchain-term",
+    "question": "Name a blockchain, cryptocurrency, smart contract or web3 term or project"
+  },
+  {
+    "slug": "data-format-serialization",
+    "question": "Name a data serialization, config or markup format, schema language or tool"
+  },
+  {
+    "slug": "graphics-term",
+    "question": "Name a graphics, rendering, GPU, image or video programming term or library"
+  },
+  {
+    "slug": "ai-agent-term",
+    "question": "Name a term, tool or concept from AI engineering, LLM apps or agents"
+  },
+  {
+    "slug": "language-runtime-vm",
+    "question": "Name a virtual machine, interpreter implementation or language toolchain"
+  },
+  {
+    "slug": "code-generation-meta",
+    "question": "Name a template engine, code generator, DSL or metaprogramming tool"
+  },
+  {
+    "slug": "accessibility-i18n",
+    "question": "Name an accessibility, internationalization or localization term or tool"
+  },
+  {
+    "slug": "documentation-tool",
+    "question": "Name a documentation, diagramming, note-taking or technical writing tool"
+  },
+  {
+    "slug": "terminal-tui",
+    "question": "Name a terminal emulator, shell, TUI program or terminal feature"
+  },
+  {
+    "slug": "package-ecosystem-term",
+    "question": "Name a software packaging, distribution, versioning or release term or tool"
+  },
+  {
+    "slug": "storage-filesystem",
+    "question": "Name a file system, storage technology or storage-related term"
+  },
+  {
+    "slug": "queue-streaming",
+    "question": "Name a messaging, streaming, event or pub-sub technology or term"
+  },
+  {
+    "slug": "caching-performance-term",
+    "question": "Name a performance, caching or optimization technique or term"
+  },
+  {
+    "slug": "mobile-dev-term",
+    "question": "Name a mobile app development term, tool, API or platform feature"
+  },
+  {
+    "slug": "release-codename",
+    "question": "Name a software release, version or codename of a well-known product"
+  },
+  {
+    "slug": "cloud-provider-company",
+    "question": "Name a hosting provider, cloud company, CDN or developer infrastructure vendor"
+  },
+  {
+    "slug": "java-spring-jvm-term",
+    "question": "Name a JVM language, JVM tool, Java annotation or Spring concept"
+  },
+  {
+    "slug": "functional-programming-term",
+    "question": "Name a functional programming concept, function, typeclass or language feature"
+  }
+]
