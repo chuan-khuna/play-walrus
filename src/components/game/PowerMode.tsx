@@ -32,33 +32,62 @@ function caretPoint(el: HTMLInputElement, ctx: CanvasRenderingContext2D) {
   };
 }
 
+const PIXEL = 4;
+const snap = (n: number) => Math.round(n / PIXEL) * PIXEL;
+/** Pixels in a tail behind each spark. */
+const TAIL = 4;
+
+function pixel(x: number, y: number, size: number, color: string) {
+  const el = document.createElement("i");
+  Object.assign(el.style, {
+    position: "fixed",
+    left: `${snap(x)}px`,
+    top: `${snap(y)}px`,
+    width: `${size}px`,
+    height: `${size}px`,
+    background: color,
+    pointerEvents: "none",
+    zIndex: "50",
+  });
+  document.body.append(el);
+  return el;
+}
+
+/** Sparks thrown up from the caret. Each is a square pixel with a fading, shrinking tail on the same path. */
 function burst(x: number, y: number, count: number) {
   for (let i = 0; i < count; i++) {
-    const spark = document.createElement("i");
-    const size = rand(3, 7);
-    Object.assign(spark.style, {
-      position: "fixed",
-      left: `${x}px`,
-      top: `${y}px`,
-      width: `${size}px`,
-      height: `${size}px`,
-      background: COLORS[Math.floor(Math.random() * COLORS.length)],
-      pointerEvents: "none",
-      zIndex: "50",
-    });
-    document.body.append(spark);
-    spark
-      .animate(
-        [
-          { transform: "translate(0, 0) scale(1)", opacity: 1 },
+    const color = COLORS[Math.floor(Math.random() * COLORS.length)]!;
+    const size = snap(rand(8, 14));
+    const dx = snap(rand(-70, 70));
+    const dy = snap(rand(-110, -20));
+    const duration = rand(600, 950);
+    const path = [
+      { transform: "translate(0, 0)" },
+      { transform: `translate(${snap(dx * 0.6)}px, ${dy}px)`, offset: 0.45 },
+      { transform: `translate(${dx}px, ${dy + 56}px)` },
+    ];
+    for (let k = 0; k <= TAIL; k++) {
+      const part = pixel(
+        x,
+        y,
+        Math.max(PIXEL, snap(size * (1 - k * 0.18))),
+        color,
+      );
+      part
+        .animate(
+          path.map((frame, n) => ({
+            ...frame,
+            opacity: n === 2 ? 0 : 1 - k * 0.18,
+          })),
           {
-            transform: `translate(${rand(-45, 45)}px, ${rand(-70, -8)}px) scale(0)`,
-            opacity: 0,
+            duration,
+            delay: k * 45,
+            easing: "steps(10, end)",
+            fill: "backwards",
           },
-        ],
-        { duration: rand(450, 800), easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" },
-      )
-      .addEventListener("finish", () => spark.remove());
+        )
+        .addEventListener("finish", () => part.remove());
+    }
   }
 }
 
@@ -66,8 +95,8 @@ function shake(target: Element | null) {
   target?.animate(
     [
       { transform: "translate(0, 0)" },
-      { transform: `translate(${rand(-3, 3)}px, ${rand(-3, 3)}px)` },
-      { transform: `translate(${rand(-3, 3)}px, ${rand(-3, 3)}px)` },
+      { transform: `translate(${rand(-4, 4)}px, ${rand(-4, 4)}px)` },
+      { transform: `translate(${rand(-4, 4)}px, ${rand(-4, 4)}px)` },
       { transform: "translate(0, 0)" },
     ],
     { duration: 140 },
@@ -104,7 +133,7 @@ export function usePowerMode(input: RefObject<HTMLInputElement | null>) {
     ctx.current ??= document.createElement("canvas").getContext("2d");
     if (!ctx.current) return;
     const { x, y } = caretPoint(el, ctx.current);
-    burst(x, y, Math.min(4 + Math.floor(count.current / 2), 14));
+    burst(x, y, Math.min(3 + Math.floor(count.current / 3), 9));
     if (count.current >= POWER_AT) shake(el.closest(".window"));
   }
 

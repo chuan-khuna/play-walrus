@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "../ui/Button";
+import { SeedButton } from "./SeedButton";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
@@ -25,12 +26,8 @@ export function SeedBar({
       ? null
       : `"${invalid}" is not a valid seed, so here is today's game.`,
   );
-  const [copied, setCopied] = useState<"idle" | "ok" | "failed">("idle");
   const [open, setOpen] = useState(invalid !== null);
   const input = useRef<HTMLInputElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  useEffect(() => () => clearTimeout(timer.current), []);
 
   function go(next: Seed) {
     setError(null);
@@ -49,38 +46,11 @@ export function SeedBar({
     go(parsed);
   }
 
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(
-        `${location.origin}${gameHref(seed)}`,
-      );
-      setCopied("ok");
-    } catch {
-      setCopied("failed");
-    }
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied("idle"), 1500);
-  }
-
   return (
     <section className="seedbar" aria-label="Game seed">
       <div className="seed-show">
         <span className="label">seed</span>
-        <button
-          type="button"
-          className="seed seed-button"
-          aria-label={`Copy link to seed ${seed}`}
-          onClick={copyLink}
-        >
-          {seed}
-        </button>
-        <span className="copy-status" role="status">
-          {copied === "ok"
-            ? "link copied"
-            : copied === "failed"
-              ? "copy failed"
-              : "click to copy link"}
-        </span>
+        <SeedButton seed={seed} />
       </div>
       <details
         className="more"

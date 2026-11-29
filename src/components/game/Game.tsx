@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { checkAnswer } from "../../../app/actions";
 import { AnswerInput } from "./AnswerInput";
 import { Button } from "../ui/Button";
+import { SeedButton } from "../seed/SeedButton";
 import { Tag } from "../ui/Tag";
 import { Terminal } from "../ui/Terminal";
 import { usePowerMode } from "./PowerMode";
@@ -376,7 +377,8 @@ export function Game({
             {stage.name}
           </div>
           <p className="result-line">
-            {points}/{MAX_POINTS} points. Seed {seed}.
+            {points}/{MAX_POINTS} points. Seed{" "}
+            <SeedButton seed={seed} status={false} />
           </p>
           <TierCells
             tiers={finished.prompts.map(promptTier)}

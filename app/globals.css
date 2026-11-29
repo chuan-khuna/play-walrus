@@ -311,8 +311,6 @@ h1 a {
 .yours b.t4, .note.t4 { color: var(--t4); }
 .sheet { padding: 0; }
 .sheet summary { cursor: pointer; padding: 4px 0; font-weight: 700; list-style: none; }
-.sheet summary::after { content: " [+]"; opacity: 0.55; font-weight: 400; }
-.sheet[open] summary::after { content: " [-]"; }
 .sheet-tier { margin: 6px 0 0; padding: 0; line-height: 1.8; overflow-wrap: anywhere; }
 .sheet-tier:last-child { padding-bottom: 8px; }
 .mine { color: inherit; font-weight: 700; background: none; text-decoration: underline 2px var(--tier-color); text-underline-offset: 4px; }
@@ -355,3 +353,22 @@ h1 a {
 .seed-button:hover { box-shadow: 4px 4px 0 var(--line-soft); }
 .seed-button:active { transform: translate(3px, 3px) rotate(-1deg); box-shadow: none; }
 .copy-status { font-size: 0.8rem; opacity: 0.7; }
+
+/* Reveal: a hairline between items. */
+.reveal { gap: 0; }
+.reveal .repl { margin-bottom: 12px; }
+.reveal .repl:last-child { margin: 12px 0 0; }
+.yours { gap: 0; }
+.yours li { padding: 12px 0; }
+.yours li + li, .sheet { border-top: 1px solid color-mix(in oklch, var(--line) 35%, transparent); }
+.sheet { padding: 12px 0; }
+.sheet summary { padding: 0; }
+.sheet summary::after { content: none; }
+.sheet summary::before { content: "[+] "; color: inherit; opacity: 0.6; font-weight: 400; }
+.sheet[open] summary::before { content: "[-] "; }
+.sheet-tier:last-child { padding-bottom: 0; }
+
+/* An open sheet keeps its question pinned while you scroll its answers. */
+.sheet[open] summary { position: sticky; top: 0; z-index: 1; padding: 8px 0; background: var(--cream); border-bottom: 1px solid color-mix(in oklch, var(--line) 35%, transparent); }
+.result-line .seed-button { font-size: 1rem; padding: 0 8px; margin-left: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
