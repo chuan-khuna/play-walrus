@@ -1,14 +1,25 @@
 "use server";
 
-import { badInput, parseInput, parseSlugs, unknownPrompt, type CheckResult, type RevealResult } from "../src/lib/api";
-import { checkAnswer as judge } from "../src/lib/questions";
-import { TIERS, TIER_KEYS } from "../src/lib/scoring";
-import { knownSlugs, loadQuestion } from "../src/server/questions";
+import {
+  badInput,
+  parseInput,
+  parseSlugs,
+  unknownPrompt,
+  type CheckResult,
+  type RevealResult,
+} from "@/lib/api";
+import { checkAnswer as judge } from "@/lib/questions";
+import { TIERS, TIER_KEYS } from "@/lib/scoring";
+import { knownSlugs, loadQuestion } from "@/server/questions";
 
-export async function checkAnswer(slug: string, input: string): Promise<CheckResult> {
+export async function checkAnswer(
+  slug: string,
+  input: string,
+): Promise<CheckResult> {
   const text = parseInput(input);
   if (text === null) return badInput;
-  if (typeof slug !== "string" || !(await knownSlugs()).has(slug)) return unknownPrompt;
+  if (typeof slug !== "string" || !(await knownSlugs()).has(slug))
+    return unknownPrompt;
   const { index } = await loadQuestion(slug);
   return judge(index, text);
 }
@@ -27,7 +38,9 @@ export async function revealGame(slugs: string[]): Promise<RevealResult> {
       return {
         slug,
         question: file.question,
-        tiers: Object.fromEntries(TIERS.map((t) => [t, file[TIER_KEYS[t]]])) as Record<(typeof TIERS)[number], readonly string[]>,
+        tiers: Object.fromEntries(
+          TIERS.map((t) => [t, file[TIER_KEYS[t]]]),
+        ) as Record<(typeof TIERS)[number], readonly string[]>,
       };
     }),
   );

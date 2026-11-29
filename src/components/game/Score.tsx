@@ -1,5 +1,5 @@
 import type { Ref } from "react";
-import { TierCells } from "../ui/TierCells";
+import { TierCells } from "@/components/ui/TierCells";
 import { PROMPT_COUNT, type ScoredTier, type Stage } from "@/lib/scoring";
 
 /** Progress bar, prompt counter, points and the current animal. */

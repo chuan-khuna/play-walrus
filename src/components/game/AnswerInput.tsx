@@ -1,4 +1,4 @@
-import { POWER_AT } from "./PowerMode";
+import { POWER_AT } from "@/components/game/PowerMode";
 import type { Ref } from "react";
 
 /** The prompt line and answer box. Tab on an empty box calls `onSkip`. */

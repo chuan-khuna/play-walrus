@@ -2,18 +2,18 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { checkAnswer } from "../../../app/actions";
-import { AnswerInput } from "./AnswerInput";
-import { Button } from "../ui/Button";
-import { SeedButton } from "../seed/SeedButton";
-import { Tag } from "../ui/Tag";
-import { Terminal } from "../ui/Terminal";
-import { usePowerMode } from "./PowerMode";
-import { Timer } from "./Timer";
-import { TierCells } from "../ui/TierCells";
-import { Reveal, tierTag } from "../reveal/Reveal";
-import { Score } from "./Score";
-import { Suggestions, TriedWords, YouSaid } from "./Feedback";
+import { checkAnswer } from "@app/actions";
+import { AnswerInput } from "@/components/game/AnswerInput";
+import { Button } from "@/components/ui/Button";
+import { SeedButton } from "@/components/seed/SeedButton";
+import { Tag } from "@/components/ui/Tag";
+import { Terminal } from "@/components/ui/Terminal";
+import { usePowerMode } from "@/components/game/PowerMode";
+import { Timer } from "@/components/game/Timer";
+import { TierCells } from "@/components/ui/TierCells";
+import { Reveal, tierTag } from "@/components/reveal/Reveal";
+import { Score } from "@/components/game/Score";
+import { Suggestions, TriedWords, YouSaid } from "@/components/game/Feedback";
 import {
   attempt,
   hitOf,
@@ -377,8 +377,7 @@ export function Game({
             {stage.name}
           </div>
           <p className="result-line">
-            {points}/{MAX_POINTS} points. Seed{" "}
-            <SeedButton seed={seed} status={false} />
+            {points}/{MAX_POINTS} points. Seed <SeedButton seed={seed} />
           </p>
           <TierCells
             tiers={finished.prompts.map(promptTier)}

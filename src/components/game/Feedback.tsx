@@ -1,4 +1,4 @@
-import { Tag } from "../ui/Tag";
+import { Tag } from "@/components/ui/Tag";
 
 /** Answers the player already tried on this prompt, struck through. */
 export function TriedWords({ words }: { readonly words: readonly string[] }) {

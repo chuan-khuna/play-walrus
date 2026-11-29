@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Button, ButtonLink } from "../ui/Button";
-import { TierCells } from "../ui/TierCells";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { TierCells } from "@/components/ui/TierCells";
 import { useEffect, useState } from "react";
-import { Reveal } from "../reveal/Reveal";
+import { Reveal } from "@/components/reveal/Reveal";
 import { promptTier, totalPoints } from "@/lib/game";
 import { MAX_POINTS, PROMPT_COUNT, stageFor } from "@/lib/scoring";
 import { gameHref } from "@/lib/seed";
@@ -37,8 +37,7 @@ function Saved({ game }: { game: SavedGame }) {
         <time>{when(game)}</time>
       </div>
       <p className="result-line">
-        {stage.name}, {points}/
-        {MAX_POINTS} points
+        {stage.name}, {points}/{MAX_POINTS} points
         {!done && ` (in progress, prompt ${game.index + 1}/${PROMPT_COUNT})`}
       </p>
       <TierCells tiers={game.prompts.map(promptTier)} label="Result grid" />

@@ -1,9 +1,9 @@
 "use client";
 
-import { Tag } from "../ui/Tag";
-import { Terminal } from "../ui/Terminal";
+import { Tag } from "@/components/ui/Tag";
+import { Terminal } from "@/components/ui/Terminal";
 import { useEffect, useState } from "react";
-import { revealGame } from "../../../app/actions";
+import { revealGame } from "@app/actions";
 import type { RevealedQuestion } from "@/lib/api";
 import { hitOf, promptTier, type PromptRecord } from "@/lib/game";
 import { TIER_LABELS, TIER_POINTS, TIERS, type Tier } from "@/lib/scoring";
