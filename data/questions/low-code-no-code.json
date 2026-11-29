@@ -1,6 +1,6 @@
 {
   "question": "Name a no-code, low-code, automation or productivity tool developers use",
-  "tier1": [
+  "shallows": [
     "Zapier",
     "IFTTT",
     "Notion",
@@ -121,7 +121,7 @@
     "LabVIEW",
     "Node-RED"
   ],
-  "tier2": [
+  "reef": [
     "Bubble.io",
     "Glide Apps",
     "Softr.io",
@@ -298,7 +298,7 @@
     "Getform",
     "Basin"
   ],
-  "tier3": [
+  "deep": [
     "Bubble Plugins",
     "Bubble Workflows",
     "Bubble Database",
@@ -489,7 +489,7 @@
     "Metabase",
     "Redash"
   ],
-  "tier4": [
+  "abyss": [
     "Superset",
     "Apache Superset",
     "Lightdash",

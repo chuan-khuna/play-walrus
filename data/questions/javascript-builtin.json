@@ -1,6 +1,6 @@
 {
   "question": "Name a JavaScript built-in method, property or global",
-  "tier1": [
+  "shallows": [
     "console.log",
     "map",
     "filter",
@@ -112,7 +112,7 @@
     "sessionStorage",
     "addEventListener"
   ],
-  "tier2": [
+  "reef": [
     "Object.freeze",
     "Object.create",
     "Object.defineProperty",
@@ -253,7 +253,7 @@
     "preventDefault",
     "stopPropagation"
   ],
-  "tier3": [
+  "deep": [
     "FinalizationRegistry",
     "WeakRef",
     "Atomics",
@@ -367,7 +367,7 @@
     "Promise.try",
     "Array.prototype.findLast"
   ],
-  "tier4": [
+  "abyss": [
     "Atomics.compareExchange",
     "Atomics.add",
     "Atomics.and",

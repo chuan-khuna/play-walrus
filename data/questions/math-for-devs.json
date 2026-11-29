@@ -1,6 +1,6 @@
 {
   "question": "Name a mathematical or theory concept programmers use",
-  "tier1": [
+  "shallows": [
     "Big O notation",
     "Boolean algebra",
     "Binary",
@@ -114,7 +114,7 @@
     "Information theory",
     "Entropy"
   ],
-  "tier2": [
+  "reef": [
     "Big Theta notation",
     "Big Omega notation",
     "Amortized analysis",
@@ -227,7 +227,7 @@
     "Huffman coding",
     "CAP theorem"
   ],
-  "tier3": [
+  "deep": [
     "Galois field",
     "Elliptic curve",
     "Discrete logarithm",
@@ -337,7 +337,7 @@
     "Zeta function",
     "Riemann hypothesis"
   ],
-  "tier4": [
+  "abyss": [
     "Lambek-Scott theorem",
     "Burrows-Wheeler transform",
     "Ackermann function",

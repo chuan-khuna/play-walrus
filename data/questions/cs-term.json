@@ -1,6 +1,6 @@
 {
   "question": "Name a computer science term or concept",
-  "tier1": [
+  "shallows": [
     "Algorithm",
     "Data Structure",
     "Recursion",
@@ -102,7 +102,7 @@
     "Hexadecimal",
     "Time Complexity"
   ],
-  "tier2": [
+  "reef": [
     "Church-Turing Thesis",
     "Lambda Calculus",
     "Von Neumann Architecture",
@@ -232,7 +232,7 @@
     "Dangling Pointer",
     "Null Pointer"
   ],
-  "tier3": [
+  "deep": [
     "Curry-Howard Correspondence",
     "Kleene Star",
     "Rice's Theorem",
@@ -349,7 +349,7 @@
     "Pratt Parsing",
     "Attribute Grammar"
   ],
-  "tier4": [
+  "abyss": [
     "Cobham's Thesis",
     "Blum Speedup Theorem",
     "Borodin Gap Theorem",

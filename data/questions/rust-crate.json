@@ -1,6 +1,6 @@
 {
   "question": "Name a Rust crate or standard library item",
-  "tier1": [
+  "shallows": [
     "Vec",
     "String",
     "Option",
@@ -108,7 +108,7 @@
     "Error",
     "IntoIterator"
   ],
-  "tier2": [
+  "reef": [
     "Weak",
     "RwLock",
     "Condvar",
@@ -222,7 +222,7 @@
     "tui",
     "termion"
   ],
-  "tier3": [
+  "deep": [
     "num",
     "num-traits",
     "num-bigint",
@@ -349,7 +349,7 @@
     "glob",
     "dunce"
   ],
-  "tier4": [
+  "abyss": [
     "rustc-hash",
     "fxhash",
     "static_assertions",

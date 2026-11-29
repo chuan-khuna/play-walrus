@@ -1,6 +1,6 @@
 {
   "question": "Name a performance, caching or optimization technique or term",
-  "tier1": [
+  "shallows": [
     "Caching",
     "Cache",
     "CDN",
@@ -112,7 +112,7 @@
     "Circuit Breaker",
     "Backpressure"
   ],
-  "tier2": [
+  "reef": [
     "Cache Stampede",
     "Thundering Herd",
     "Dogpile Effect",
@@ -249,7 +249,7 @@
     "Incremental Static Regeneration",
     "Edge Functions"
   ],
-  "tier3": [
+  "deep": [
     "Bloom Filter",
     "Count-min Sketch",
     "HyperLogLog",
@@ -367,7 +367,7 @@
     "Region-based Memory",
     "Scalar Replacement"
   ],
-  "tier4": [
+  "abyss": [
     "Copy Elision",
     "Return Value Optimization",
     "RVO",

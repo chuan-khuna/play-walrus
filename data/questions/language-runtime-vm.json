@@ -1,6 +1,6 @@
 {
   "question": "Name a virtual machine, interpreter implementation or language toolchain",
-  "tier1": [
+  "shallows": [
     "JVM",
     "Node.js",
     "CPython",
@@ -109,7 +109,7 @@
     "asdf",
     "SDKMAN"
   ],
-  "tier2": [
+  "reef": [
     "Truffle",
     "Cranelift",
     "Wasmer",
@@ -220,7 +220,7 @@
     "Mix",
     "Hex"
   ],
-  "tier3": [
+  "deep": [
     "Parrot",
     "Rakudo",
     "MoarVM",
@@ -325,7 +325,7 @@
     "Rotor",
     "Shared Source CLI"
   ],
-  "tier4": [
+  "abyss": [
     "Pharo",
     "Squeak",
     "Cuis",

@@ -1,6 +1,6 @@
 {
   "question": "Name an AWS service or feature",
-  "tier1": [
+  "shallows": [
     "S3",
     "EC2",
     "Lambda",
@@ -102,7 +102,7 @@
     "Macie",
     "Amazon Q"
   ],
-  "tier2": [
+  "reef": [
     "App Runner",
     "Elastic Container Registry",
     "Proton",
@@ -270,7 +270,7 @@
     "Signer",
     "Resource Access Manager"
   ],
-  "tier3": [
+  "deep": [
     "Inferentia",
     "Trainium",
     "Graviton",
@@ -427,7 +427,7 @@
     "KMS Grants",
     "Encryption SDK"
   ],
-  "tier4": [
+  "abyss": [
     "Alexa for Business",
     "Alexa Skills Kit",
     "Amazon Sumerian",

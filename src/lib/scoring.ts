@@ -16,6 +16,8 @@ export const TIER_LABELS: Record<ScoredTier, string> = {
   3: "deep",
   4: "abyss",
 };
+/** The key of each tier's answer list in a question file, rarest last. */
+export const TIER_KEYS = { 1: "shallows", 2: "reef", 3: "deep", 4: "abyss" } as const satisfies Record<Tier, string>;
 export const TIER_SQUARES: Record<ScoredTier, string> = {
   0: "⬜",
   1: "🟩",

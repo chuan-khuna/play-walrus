@@ -1,6 +1,6 @@
 {
   "question": "Name a term, tool or concept from AI engineering, LLM apps or agents",
-  "tier1": [
+  "shallows": [
     "LLM",
     "ChatGPT",
     "Claude",
@@ -122,7 +122,7 @@
     "NVIDIA",
     "Prompt Template"
   ],
-  "tier2": [
+  "reef": [
     "LlamaIndex",
     "Semantic Kernel",
     "AutoGen",
@@ -323,7 +323,7 @@
     "Lakera",
     "Rebuff"
   ],
-  "tier3": [
+  "deep": [
     "Agent Skills",
     "AGENTS.md",
     "CLAUDE.md",
@@ -536,7 +536,7 @@
     "Double Descent",
     "In-Context Learning"
   ],
-  "tier4": [
+  "abyss": [
     "Induction Heads",
     "Mechanistic Interpretability",
     "Sparse Autoencoder",

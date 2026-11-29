@@ -1,6 +1,6 @@
 {
   "question": "Name a design pattern, architectural pattern or software principle",
-  "tier1": [
+  "shallows": [
     "Singleton",
     "Factory",
     "Factory Method",
@@ -104,7 +104,7 @@
     "Tell Don't Ask",
     "Conway's Law"
   ],
-  "tier2": [
+  "reef": [
     "Cache-Aside",
     "Throttling",
     "Fallback",
@@ -209,7 +209,7 @@
     "Choreography",
     "Cell-Based Architecture"
   ],
-  "tier3": [
+  "deep": [
     "Table Module",
     "Transaction Script",
     "Domain Model",
@@ -318,7 +318,7 @@
     "Expression Templates",
     "Scope Guard"
   ],
-  "tier4": [
+  "abyss": [
     "Rule of Simplicity",
     "Rule of Robustness",
     "Rule of Least Surprise",

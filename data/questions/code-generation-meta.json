@@ -1,6 +1,6 @@
 {
   "question": "Name a template engine, code generator, DSL or metaprogramming tool",
-  "tier1": [
+  "shallows": [
     "Jinja",
     "Handlebars",
     "Mustache",
@@ -109,7 +109,7 @@
     "Vagrant",
     "Kubernetes YAML"
   ],
-  "tier2": [
+  "reef": [
     "Swagger",
     "OpenAPI",
     "Thrift",
@@ -221,7 +221,7 @@
     "SFINAE",
     "Metaclasses"
   ],
-  "tier3": [
+  "deep": [
     "Cheetah",
     "Genshi",
     "Chameleon",
@@ -326,7 +326,7 @@
     "Quicktemplate",
     "Plush"
   ],
-  "tier4": [
+  "abyss": [
     "Spoon",
     "JavaPoet",
     "KotlinPoet",

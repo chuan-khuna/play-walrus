@@ -1,6 +1,6 @@
 {
   "question": "Name a graphics, rendering, GPU, image or video programming term or library",
-  "tier1": [
+  "shallows": [
     "OpenGL",
     "DirectX",
     "Vulkan",
@@ -121,7 +121,7 @@
     "Rigging",
     "Bitrate"
   ],
-  "tier2": [
+  "reef": [
     "Vertex Buffer",
     "Index Buffer",
     "Uniform Buffer",
@@ -322,7 +322,7 @@
     "ROCm",
     "OpenMP"
   ],
-  "tier3": [
+  "deep": [
     "SPIR-V",
     "GLSLang",
     "Naga",
@@ -517,7 +517,7 @@
     "CloudCompare",
     "Meshmixer"
   ],
-  "tier4": [
+  "abyss": [
     "Reyes Rendering",
     "Micropolygon",
     "Photon Tracing",

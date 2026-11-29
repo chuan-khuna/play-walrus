@@ -1,6 +1,6 @@
 {
   "question": "Name a software testing concept, technique or term",
-  "tier1": [
+  "shallows": [
     "Unit Test",
     "Integration Test",
     "End-to-End Test",
@@ -108,7 +108,7 @@
     "Continuous Testing",
     "Shift Left Testing"
   ],
-  "tier2": [
+  "reef": [
     "Mutation Testing",
     "Fuzz Testing",
     "Property-Based Testing",
@@ -227,7 +227,7 @@
     "Synthetic Monitoring",
     "Dogfooding"
   ],
-  "tier3": [
+  "deep": [
     "Metamorphic Testing",
     "Differential Testing",
     "Combinatorial Testing",
@@ -346,7 +346,7 @@
     "Rapid Software Testing",
     "Context-Driven Testing"
   ],
-  "tier4": [
+  "abyss": [
     "Test Adequacy Criteria",
     "Uniformity Hypothesis",
     "Regularity Hypothesis",

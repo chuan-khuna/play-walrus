@@ -1,6 +1,6 @@
 {
   "question": "Name a .NET or C# library, namespace or class",
-  "tier1": [
+  "shallows": [
     "System",
     "Console",
     "String",
@@ -110,7 +110,7 @@
     "WCF",
     "WinUI"
   ],
-  "tier2": [
+  "reef": [
     "System.Linq.Expressions",
     "System.Threading.Channels",
     "System.Collections.Concurrent",
@@ -242,7 +242,7 @@
     "Cocona",
     "McMaster.Extensions.CommandLineUtils"
   ],
-  "tier3": [
+  "deep": [
     "Castle Windsor",
     "Castle DynamicProxy",
     "Autofac",
@@ -360,7 +360,7 @@
     "System.IdentityModel.Tokens.Jwt",
     "LazyCache"
   ],
-  "tier4": [
+  "abyss": [
     "System.Runtime.CompilerServices.Unsafe",
     "System.Runtime.Intrinsics",
     "System.Runtime.Loader",

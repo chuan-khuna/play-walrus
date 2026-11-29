@@ -1,6 +1,6 @@
 {
   "question": "Name a package on PyPI",
-  "tier1": [
+  "shallows": [
     "requests",
     "numpy",
     "pandas",
@@ -106,7 +106,7 @@
     "jupyterlab",
     "notebook"
   ],
-  "tier2": [
+  "reef": [
     "tzdata",
     "typer",
     "loguru",
@@ -243,7 +243,7 @@
     "quart",
     "litestar"
   ],
-  "tier3": [
+  "deep": [
     "gevent",
     "greenlet",
     "eventlet",
@@ -388,7 +388,7 @@
     "marshmallow-sqlalchemy",
     "apache-airflow"
   ],
-  "tier4": [
+  "abyss": [
     "cowsay",
     "pyfiglet",
     "art",

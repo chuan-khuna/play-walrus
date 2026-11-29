@@ -1,7 +1,7 @@
 {
   "question": "Name alpha",
-  "tier1": ["Python", "JavaScript"],
-  "tier2": ["C++", "Go"],
-  "tier3": ["F#", "Elixir", "Nim"],
-  "tier4": ["Zig", "Brainf*ck", "J", "Hack"]
+  "shallows": ["Python", "JavaScript"],
+  "reef": ["C++", "Go"],
+  "deep": ["F#", "Elixir", "Nim"],
+  "abyss": ["Zig", "Brainf*ck", "J", "Hack"]
 }

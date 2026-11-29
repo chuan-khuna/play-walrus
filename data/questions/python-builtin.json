@@ -1,6 +1,6 @@
 {
   "question": "Name something built into Python: a built-in function, type, exception, keyword or dunder",
-  "tier1": [
+  "shallows": [
     "print",
     "len",
     "range",
@@ -107,7 +107,7 @@
     "eval",
     "exec"
   ],
-  "tier2": [
+  "reef": [
     "__eq__",
     "__getitem__",
     "__setitem__",
@@ -226,7 +226,7 @@
     "clear",
     "count"
   ],
-  "tier3": [
+  "deep": [
     "__getattribute__",
     "__instancecheck__",
     "__subclasscheck__",
@@ -354,7 +354,7 @@
     "removeprefix",
     "removesuffix"
   ],
-  "tier4": [
+  "abyss": [
     "__iadd__",
     "__isub__",
     "__imul__",

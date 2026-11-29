@@ -1,6 +1,6 @@
 {
   "question": "Name a tech company or startup",
-  "tier1": [
+  "shallows": [
     "Google",
     "Apple",
     "Microsoft",
@@ -110,7 +110,7 @@
     "Yelp",
     "Etsy"
   ],
-  "tier2": [
+  "reef": [
     "Linear",
     "Retool",
     "Postman",
@@ -228,7 +228,7 @@
     "Autodesk",
     "Ansys"
   ],
-  "tier3": [
+  "deep": [
     "Basecamp",
     "37signals",
     "Buffer",
@@ -341,7 +341,7 @@
     "Remote",
     "Papaya Global"
   ],
-  "tier4": [
+  "abyss": [
     "Ask Jeeves",
     "Altavista",
     "Lycos",

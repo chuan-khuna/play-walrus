@@ -1,6 +1,6 @@
 {
   "question": "Name an Android, iOS, Kotlin or Swift library or framework",
-  "tier1": [
+  "shallows": [
     "SwiftUI",
     "UIKit",
     "Jetpack Compose",
@@ -103,7 +103,7 @@
     "Appium",
     "Detox"
   ],
-  "tier2": [
+  "reef": [
     "Accompanist",
     "Compose Navigation",
     "Compose Material3",
@@ -218,7 +218,7 @@
     "Nuke",
     "Haneke"
   ],
-  "tier3": [
+  "deep": [
     "Jetpack Glance",
     "Wear OS",
     "Health Connect",
@@ -334,7 +334,7 @@
     "Wire",
     "Android Debug Database"
   ],
-  "tier4": [
+  "abyss": [
     "Cuckoo",
     "Mockingbird",
     "Fakery",

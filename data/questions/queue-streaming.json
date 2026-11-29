@@ -1,6 +1,6 @@
 {
   "question": "Name a messaging, streaming, event or pub-sub technology or term",
-  "tier1": [
+  "shallows": [
     "Kafka",
     "RabbitMQ",
     "Redis Pub/Sub",
@@ -107,7 +107,7 @@
     "Streaming Data",
     "Notification"
   ],
-  "tier2": [
+  "reef": [
     "Topic Partition",
     "Leader Election",
     "Replication Factor",
@@ -240,7 +240,7 @@
     "WebRTC",
     "gRPC Streaming"
   ],
-  "tier3": [
+  "deep": [
     "Apache Qpid",
     "Apache Camel",
     "Spring Integration",
@@ -344,7 +344,7 @@
     "Retry Letter Topic",
     "Dead Letter Topic"
   ],
-  "tier4": [
+  "abyss": [
     "Tibco Rendezvous",
     "Rendezvous",
     "SonicMQ",

@@ -1,6 +1,6 @@
 {
   "question": "Name a file system, storage technology or storage-related term",
-  "tier1": [
+  "shallows": [
     "SSD",
     "HDD",
     "NTFS",
@@ -108,7 +108,7 @@
     "IndexedDB",
     "SQLite"
   ],
-  "tier2": [
+  "reef": [
     "LVM",
     "Logical Volume",
     "Volume Group",
@@ -233,7 +233,7 @@
     "NVDIMM",
     "Storage Class Memory"
   ],
-  "tier3": [
+  "deep": [
     "CephFS",
     "RADOS",
     "OSD",
@@ -365,7 +365,7 @@
     "T10 PI",
     "Checksum"
   ],
-  "tier4": [
+  "abyss": [
     "HAMMER",
     "HAMMER2",
     "Tux3",

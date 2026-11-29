@@ -1,6 +1,6 @@
 {
   "question": "Name a monitoring, logging, tracing or observability tool or term",
-  "tier1": [
+  "shallows": [
     "Prometheus",
     "Grafana",
     "Datadog",
@@ -119,7 +119,7 @@
     "Anomaly Detection",
     "Threshold Alert"
   ],
-  "tier2": [
+  "reef": [
     "Alertmanager",
     "Pushgateway",
     "Node Exporter",
@@ -278,7 +278,7 @@
     "Grafana OnCall",
     "Grafana Tempo"
   ],
-  "tier3": [
+  "deep": [
     "Elastic Common Schema",
     "Ingest Pipeline",
     "Index Lifecycle Management",
@@ -455,7 +455,7 @@
     "Summary Metric",
     "UpDownCounter"
   ],
-  "tier4": [
+  "abyss": [
     "OpAMP",
     "OpenTelemetry Operator",
     "OpenTelemetry Demo",

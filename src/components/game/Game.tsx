@@ -6,6 +6,7 @@ import { checkAnswer } from "../../../app/actions";
 import { AnswerInput } from "./AnswerInput";
 import { Button } from "../ui/Button";
 import { Tag } from "../ui/Tag";
+import { Terminal } from "../ui/Terminal";
 import { Timer } from "./Timer";
 import { TierCells } from "../ui/TierCells";
 import { Reveal, tierTag } from "../reveal/Reveal";
@@ -246,16 +247,7 @@ export function Game({
     : [];
 
   return (
-    <section className="window" aria-label="Game" data-stage={stageIdx}>
-      <div className="titlebar">
-        <span className="dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="tab">walrus.py</span>
-      </div>
-
+    <Terminal title="walrus.py" label="Game" stage={stageIdx}>
       {game.phase === "idle" && (
         <div className="screen">
           <p className="repl">
@@ -398,6 +390,6 @@ export function Game({
           <Reveal prompts={finished.prompts} />
         </div>
       )}
-    </section>
+    </Terminal>
   );
 }

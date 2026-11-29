@@ -83,7 +83,7 @@ describe("answers", () => {
     expect(rarerAnswers("ABC123", "alpha", alpha, 4)).toEqual([]);
   });
   test("rarer answers are capped by what exists", () => {
-    expect(rarerAnswers("ABC123", "alpha", { ...alpha, tier3: [], tier4: ["Zig"] }, 2)).toHaveLength(1);
+    expect(rarerAnswers("ABC123", "alpha", { ...alpha, deep: [], abyss: ["Zig"] }, 2)).toHaveLength(1);
   });
 });
 

@@ -1,6 +1,6 @@
 {
   "question": "Name a website or online service developers use",
-  "tier1": [
+  "shallows": [
     "GitHub",
     "Stack Overflow",
     "Google",
@@ -104,7 +104,7 @@
     "Cursor",
     "Bard"
   ],
-  "tier2": [
+  "reef": [
     "Codeberg",
     "SourceForge",
     "Hashnode",
@@ -206,7 +206,7 @@
     "Hotjar",
     "PostHog"
   ],
-  "tier3": [
+  "deep": [
     "Segment",
     "LaunchDarkly",
     "Optimizely",
@@ -313,7 +313,7 @@
     "Codacy",
     "DeepSource"
   ],
-  "tier4": [
+  "abyss": [
     "JFrog",
     "Sonatype Nexus",
     "Gemfury",

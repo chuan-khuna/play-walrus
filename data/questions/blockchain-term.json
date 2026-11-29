@@ -1,6 +1,6 @@
 {
   "question": "Name a blockchain, cryptocurrency, smart contract or web3 term or project",
-  "tier1": [
+  "shallows": [
     "Bitcoin",
     "Ethereum",
     "Blockchain",
@@ -122,7 +122,7 @@
     "Terra Luna",
     "Luna"
   ],
-  "tier2": [
+  "reef": [
     "EVM",
     "Ethereum Virtual Machine",
     "Gas",
@@ -319,7 +319,7 @@
     "Mint",
     "Floor Price"
   ],
-  "tier3": [
+  "deep": [
     "Solidity Compiler",
     "Vyper",
     "Yul",
@@ -510,7 +510,7 @@
     "Statechains",
     "Fedimint"
   ],
-  "tier4": [
+  "abyss": [
     "Ouroboros",
     "Casper FFG",
     "LMD GHOST",

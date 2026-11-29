@@ -1,6 +1,6 @@
 {
   "question": "Name a software architecture, system design or scalability term",
-  "tier1": [
+  "shallows": [
     "Microservices",
     "Monolith",
     "Load Balancer",
@@ -112,7 +112,7 @@
     "API",
     "Throttling"
   ],
-  "tier2": [
+  "reef": [
     "Consistent Hashing",
     "Leader Election",
     "Paxos",
@@ -252,7 +252,7 @@
     "Pipe and Filter",
     "Blackboard Pattern"
   ],
-  "tier3": [
+  "deep": [
     "Quorum",
     "Vector Clock",
     "Lamport Timestamp",
@@ -390,7 +390,7 @@
     "Golden Path",
     "Paved Road"
   ],
-  "tier4": [
+  "abyss": [
     "CALM Theorem",
     "PACELC Theorem",
     "FLP Impossibility",

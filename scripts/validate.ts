@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { normalize } from "../src/lib/normalize";
 
 const dataDir = process.argv[2] ?? join(import.meta.dir, "..", "data");
-const TIERS = ["tier1", "tier2", "tier3", "tier4"];
+const TIERS = ["shallows", "reef", "deep", "abyss"];
 const KEYS = ["question", ...TIERS].sort().join(",");
 const MIN_QUESTIONS = 100;
 const MIN_ANSWERS = 100;

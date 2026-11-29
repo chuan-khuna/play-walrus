@@ -1,6 +1,6 @@
 {
   "question": "Name a build tool, bundler or task runner",
-  "tier1": [
+  "shallows": [
     "Webpack",
     "Vite",
     "Gradle",
@@ -115,7 +115,7 @@
     "PlatformIO",
     "Zig Build"
   ],
-  "tier2": [
+  "reef": [
     "Rolldown",
     "Farm",
     "Rsbuild",
@@ -236,7 +236,7 @@
     "Laravel Elixir",
     "Guard"
   ],
-  "tier3": [
+  "deep": [
     "Jeweler",
     "Hoe",
     "ASDF",
@@ -349,7 +349,7 @@
     "Premake5",
     "Tundra"
   ],
-  "tier4": [
+  "abyss": [
     "Boost.Build",
     "B2",
     "Bjam",

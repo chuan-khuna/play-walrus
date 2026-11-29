@@ -1,6 +1,6 @@
 {
   "question": "Name a Vim or Neovim plugin, command or option",
-  "tier1": [
+  "shallows": [
     ":wq",
     ":q",
     ":w",
@@ -106,7 +106,7 @@
     "catppuccin",
     "ctrlp.vim"
   ],
-  "tier2": [
+  "reef": [
     "relativenumber",
     "number",
     "tabstop",
@@ -266,7 +266,7 @@
     "editorconfig-vim",
     "vim-test"
   ],
-  "tier3": [
+  "deep": [
     ":ex",
     ":global",
     ":vglobal",
@@ -417,7 +417,7 @@
     "Ctrl-t",
     "Ctrl-z"
   ],
-  "tier4": [
+  "abyss": [
     "'virtualedit'",
     "'cpoptions'",
     "'whichwrap'",

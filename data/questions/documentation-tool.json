@@ -1,6 +1,6 @@
 {
   "question": "Name a documentation, diagramming, note-taking or technical writing tool",
-  "tier1": [
+  "shallows": [
     "Notion",
     "Confluence",
     "Markdown",
@@ -109,7 +109,7 @@
     "Notepad++",
     "Slides"
   ],
-  "tier2": [
+  "reef": [
     "C4 Model",
     "Structurizr",
     "Archimate",
@@ -230,7 +230,7 @@
     "TeXstudio",
     "TeXmaker"
   ],
-  "tier3": [
+  "deep": [
     "Vale",
     "write-good",
     "Textlint",
@@ -357,7 +357,7 @@
     "Flourish",
     "RAWGraphs"
   ],
-  "tier4": [
+  "abyss": [
     "Smartdown",
     "Marp",
     "Slidev",

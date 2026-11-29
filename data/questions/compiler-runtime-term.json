@@ -1,6 +1,6 @@
 {
   "question": "Name a compiler, interpreter or language runtime term or project",
-  "tier1": [
+  "shallows": [
     "Compiler",
     "Interpreter",
     "GCC",
@@ -108,7 +108,7 @@
     "Compiled language",
     "Scripting language"
   ],
-  "tier2": [
+  "reef": [
     "Intermediate representation",
     "LLVM IR",
     "SSA form",
@@ -221,7 +221,7 @@
     "Stack machine",
     "Register machine"
   ],
-  "tier3": [
+  "deep": [
     "Polymorphic inline cache",
     "Megamorphic call site",
     "Speculative optimization",
@@ -331,7 +331,7 @@
     "Polly",
     "libTooling"
   ],
-  "tier4": [
+  "abyss": [
     "Futamura projection",
     "Copy and patch compilation",
     "Tracing JIT",

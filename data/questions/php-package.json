@@ -1,6 +1,6 @@
 {
   "question": "Name a PHP package, framework or built-in function",
-  "tier1": [
+  "shallows": [
     "Laravel",
     "Symfony",
     "Composer",
@@ -120,7 +120,7 @@
     "error_log",
     "setcookie"
   ],
-  "tier2": [
+  "reef": [
     "Lumen",
     "Livewire Volt",
     "Filament",
@@ -242,7 +242,7 @@
     "mb_substr",
     "iconv"
   ],
-  "tier3": [
+  "deep": [
     "array_walk_recursive",
     "array_multisort",
     "array_pad",
@@ -359,7 +359,7 @@
     "SplPriorityQueue",
     "SplMinHeap"
   ],
-  "tier4": [
+  "abyss": [
     "SplMaxHeap",
     "SplDoublyLinkedList",
     "SplTempFileObject",

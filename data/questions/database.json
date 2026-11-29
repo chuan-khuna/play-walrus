@@ -1,6 +1,6 @@
 {
   "question": "Name a database, data store or query language",
-  "tier1": [
+  "shallows": [
     "MySQL",
     "PostgreSQL",
     "MongoDB",
@@ -105,7 +105,7 @@
     "localStorage",
     "Web SQL"
   ],
-  "tier2": [
+  "reef": [
     "ScyllaDB",
     "ArangoDB",
     "OrientDB",
@@ -270,7 +270,7 @@
     "Xapian",
     "Whoosh"
   ],
-  "tier3": [
+  "deep": [
     "MUMPS",
     "Caché",
     "InterSystems IRIS",
@@ -440,7 +440,7 @@
     "ApsaraDB",
     "RavenDB"
   ],
-  "tier4": [
+  "abyss": [
     "dBase II",
     "dBase III",
     "dBase IV",

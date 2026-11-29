@@ -1,6 +1,6 @@
 import { mulberry32, randomInt, rngFor, xmur3 } from "./rng";
 import { normalize } from "./normalize";
-import { TIERS, type ScoredTier, type Tier } from "./scoring";
+import { TIER_KEYS, TIERS, type ScoredTier, type Tier } from "./scoring";
 import { suggest, type AnswerEntry } from "./suggest";
 
 export interface QuestionSummary {
@@ -10,10 +10,10 @@ export interface QuestionSummary {
 
 export interface QuestionFile {
   readonly question: string;
-  readonly tier1: readonly string[];
-  readonly tier2: readonly string[];
-  readonly tier3: readonly string[];
-  readonly tier4: readonly string[];
+  readonly shallows: readonly string[];
+  readonly reef: readonly string[];
+  readonly deep: readonly string[];
+  readonly abyss: readonly string[];
 }
 
 export type AnswerIndex = ReadonlyMap<string, AnswerEntry>;
@@ -32,7 +32,7 @@ export function tierList(
   question: QuestionFile,
   tier: Tier,
 ): readonly string[] {
-  return question[`tier${tier}`];
+  return question[TIER_KEYS[tier]];
 }
 
 export function pickQuestions(

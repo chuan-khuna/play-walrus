@@ -1,6 +1,6 @@
 {
   "question": "Name a cryptographic algorithm, hash, cipher or security term",
-  "tier1": [
+  "shallows": [
     "AES",
     "RSA",
     "SHA-256",
@@ -114,7 +114,7 @@
     "Stream Cipher",
     "Hash Collision"
   ],
-  "tier2": [
+  "reef": [
     "ChaCha20",
     "Poly1305",
     "ECDSA",
@@ -223,7 +223,7 @@
     "SipHash",
     "CMAC"
   ],
-  "tier3": [
+  "deep": [
     "Salsa20",
     "Threefish",
     "Skein",
@@ -334,7 +334,7 @@
     "Constant-Time Comparison",
     "Cryptographic Agility"
   ],
-  "tier4": [
+  "abyss": [
     "Playfair Cipher",
     "Hill Cipher",
     "ADFGVX Cipher",

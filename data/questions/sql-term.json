@@ -1,6 +1,6 @@
 {
   "question": "Name a SQL keyword, function or concept",
-  "tier1": [
+  "shallows": [
     "SELECT",
     "FROM",
     "WHERE",
@@ -109,7 +109,7 @@
     "Table",
     "Column"
   ],
-  "tier2": [
+  "reef": [
     "DENSE_RANK",
     "NTILE",
     "LAG",
@@ -333,7 +333,7 @@
     "Dimension Table",
     "Slowly Changing Dimension"
   ],
-  "tier3": [
+  "deep": [
     "FOR UPDATE",
     "SKIP LOCKED",
     "NOWAIT",
@@ -549,7 +549,7 @@
     "WITH GRANT OPTION",
     "DENY"
   ],
-  "tier4": [
+  "abyss": [
     "NATURAL FULL JOIN",
     "UNION JOIN",
     "CORRESPONDING",

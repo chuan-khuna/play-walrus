@@ -1,6 +1,6 @@
 {
   "question": "Name an open source project",
-  "tier1": [
+  "shallows": [
     "Linux",
     "Git",
     "Python",
@@ -108,7 +108,7 @@
     "MariaDB",
     "FreeBSD"
   ],
-  "tier2": [
+  "reef": [
     "gRPC",
     "etcd",
     "Istio",
@@ -227,7 +227,7 @@
     "Puma",
     "Bundler"
   ],
-  "tier3": [
+  "deep": [
     "Zig",
     "Nim",
     "Crystal",
@@ -357,7 +357,7 @@
     "Trivy",
     "Kyverno"
   ],
-  "tier4": [
+  "abyss": [
     "Portage",
     "pacman",
     "APT",

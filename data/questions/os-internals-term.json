@@ -1,6 +1,6 @@
 {
   "question": "Name a Linux kernel, systemd or operating system internals term",
-  "tier1": [
+  "shallows": [
     "Kernel",
     "Process",
     "Thread",
@@ -110,7 +110,7 @@
     "stdout",
     "stderr"
   ],
-  "tier2": [
+  "reef": [
     "Completely Fair Scheduler",
     "EEVDF",
     "epoll",
@@ -215,7 +215,7 @@
     "setuid",
     "Access Control List"
   ],
-  "tier3": [
+  "deep": [
     "PREEMPT_RT",
     "Tickless Kernel",
     "NO_HZ",
@@ -327,7 +327,7 @@
     "timedatectl",
     "coredumpctl"
   ],
-  "tier4": [
+  "abyss": [
     "SRCU",
     "Tasks RCU",
     "Tree RCU",

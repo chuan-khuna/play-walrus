@@ -1,6 +1,6 @@
 {
   "question": "Name a data serialization, config or markup format, schema language or tool",
-  "tier1": [
+  "shallows": [
     "JSON",
     "XML",
     "YAML",
@@ -109,7 +109,7 @@
     "Form URL Encoded",
     "Query String"
   ],
-  "tier2": [
+  "reef": [
     "YAML Merge Keys",
     "YAML Tags",
     "YAML Multi-Document",
@@ -305,7 +305,7 @@
     "Cargo.lock",
     "composer.json"
   ],
-  "tier3": [
+  "deep": [
     "Amazon Ion",
     "UBJSON",
     "BJSON",
@@ -503,7 +503,7 @@
     "serverless.yml",
     "SAM Template"
   ],
-  "tier4": [
+  "abyss": [
     "YAML 1.1",
     "YAML 1.2",
     "YAML Core Schema",

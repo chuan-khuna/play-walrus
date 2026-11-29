@@ -1,6 +1,6 @@
 {
   "question": "Name a tech or software acronym",
-  "tier1": [
+  "shallows": [
     "RSS",
     "LLM",
     "API",
@@ -103,7 +103,7 @@
     "SVG",
     "RDBMS"
   ],
-  "tier2": [
+  "reef": [
     "RPC",
     "SOAP",
     "WSDL",
@@ -240,7 +240,7 @@
     "EBS",
     "VPC"
   ],
-  "tier3": [
+  "deep": [
     "PEP",
     "WSGI",
     "ASGI",
@@ -348,7 +348,7 @@
     "ELB",
     "NLB"
   ],
-  "tier4": [
+  "abyss": [
     "AMQP",
     "MQTT",
     "CoAP",

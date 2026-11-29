@@ -1,6 +1,6 @@
 {
   "question": "Name a code editor, IDE or editor plugin",
-  "tier1": [
+  "shallows": [
     "VS Code",
     "Visual Studio",
     "IntelliJ IDEA",
@@ -105,7 +105,7 @@
     "Dreamweaver",
     "Jupyter Lab"
   ],
-  "tier2": [
+  "reef": [
     "Visual Studio for Mac",
     "Theia",
     "Eclipse Che",
@@ -212,7 +212,7 @@
     "AppCode",
     "Aqua"
   ],
-  "tier3": [
+  "deep": [
     "JED",
     "Joe",
     "Ne",
@@ -320,7 +320,7 @@
     "legendary.nvim",
     "persistence.nvim"
   ],
-  "tier4": [
+  "abyss": [
     "Epsilon",
     "Mince",
     "Gosling Emacs",

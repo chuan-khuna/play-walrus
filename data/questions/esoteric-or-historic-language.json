@@ -1,6 +1,6 @@
 {
   "question": "Name an esoteric, historical or niche programming language",
-  "tier1": [
+  "shallows": [
     "Brainfuck",
     "COBOL",
     "FORTRAN",
@@ -107,7 +107,7 @@
     "Hexagony",
     "Labyrinth"
   ],
-  "tier2": [
+  "reef": [
     "Underload",
     "FALSE",
     "Funge-98",
@@ -218,7 +218,7 @@
     "Dreamberd",
     "Slashes"
   ],
-  "tier3": [
+  "deep": [
     "A-0",
     "A-2",
     "ALGOL 58",
@@ -343,7 +343,7 @@
     "Modula-2+",
     "TI-BASIC"
   ],
-  "tier4": [
+  "abyss": [
     "AMPL",
     "Aldor",
     "Cayenne",

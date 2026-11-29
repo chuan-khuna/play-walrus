@@ -1,6 +1,6 @@
 {
   "question": "Name a book, paper, RFC or talk programmers know",
-  "tier1": [
+  "shallows": [
     "Clean Code",
     "The Pragmatic Programmer",
     "Design Patterns",
@@ -112,7 +112,7 @@
     "Mastering Regular Expressions",
     "Beautiful Code"
   ],
-  "tier2": [
+  "reef": [
     "Growing Object-Oriented Software, Guided by Tests",
     "xUnit Test Patterns",
     "The Art of Unit Testing",
@@ -225,7 +225,7 @@
     "Learning PHP, MySQL & JavaScript",
     "PHP: The Right Way"
   ],
-  "tier3": [
+  "deep": [
     "Types and Programming Languages",
     "Software Foundations",
     "Concrete Mathematics",
@@ -341,7 +341,7 @@
     "The Science of Debugging",
     "Patterns, Principles, and Practices of Domain-Driven Design"
   ],
-  "tier4": [
+  "abyss": [
     "Lambda: The Ultimate Imperative",
     "Lambda: The Ultimate Declarative",
     "Lambda: The Ultimate GOTO",

@@ -1,6 +1,6 @@
 {
   "question": "Name a backend or distributed systems concept",
-  "tier1": [
+  "shallows": [
     "API",
     "REST",
     "Database",
@@ -108,7 +108,7 @@
     "SSL",
     "TLS"
   ],
-  "tier2": [
+  "reef": [
     "Circuit Breaker",
     "Retry",
     "Exponential Backoff",
@@ -214,7 +214,7 @@
     "Idempotent Consumer",
     "Session Affinity"
   ],
-  "tier3": [
+  "deep": [
     "Byzantine Fault",
     "Byzantine Fault Tolerance",
     "Two Generals Problem",
@@ -319,7 +319,7 @@
     "SPIFFE",
     "Secrets Management"
   ],
-  "tier4": [
+  "abyss": [
     "Chain Replication",
     "CRAQ",
     "Viewstamped Replication",

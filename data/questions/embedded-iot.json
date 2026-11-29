@@ -1,6 +1,6 @@
 {
   "question": "Name an embedded, IoT, robotics or electronics platform, board or component",
-  "tier1": [
+  "shallows": [
     "Arduino",
     "Raspberry Pi",
     "ESP32",
@@ -122,7 +122,7 @@
     "Arduino Nano Every",
     "Arduino Pro Mini"
   ],
-  "tier2": [
+  "reef": [
     "ESP32-CAM",
     "ESP32-S3",
     "ESP32-C3",
@@ -301,7 +301,7 @@
     "Ceramic Capacitor",
     "Inductor"
   ],
-  "tier3": [
+  "deep": [
     "Pololu",
     "A4988",
     "DRV8825",
@@ -519,7 +519,7 @@
     "PYNQ-Z1",
     "Pynq-Z2"
   ],
-  "tier4": [
+  "abyss": [
     "FPGA",
     "CPLD",
     "Xilinx",

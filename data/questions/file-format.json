@@ -1,6 +1,6 @@
 {
   "question": "Name a file extension or file format",
-  "tier1": [
+  "shallows": [
     "PDF",
     "JSON",
     "XML",
@@ -108,7 +108,7 @@
     "RAW",
     "SWP"
   ],
-  "tier2": [
+  "reef": [
     "JPEG 2000",
     "HEIC",
     "HEIF",
@@ -300,7 +300,7 @@
     "ART",
     "VDEX"
   ],
-  "tier3": [
+  "deep": [
     "MAKEFILE",
     "CMAKE",
     "NINJA",
@@ -486,7 +486,7 @@
     "LPR",
     "LFM"
   ],
-  "tier4": [
+  "abyss": [
     "ROM",
     "NES",
     "SNES",

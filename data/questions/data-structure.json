@@ -1,6 +1,6 @@
 {
   "question": "Name a data structure or collection type in any language",
-  "tier1": [
+  "shallows": [
     "Grid",
     "Bitmask",
     "Array of Structs",
@@ -104,7 +104,7 @@
     "StringBuilder",
     "Immutable List"
   ],
-  "tier2": [
+  "reef": [
     "LinkedHashSet",
     "CopyOnWriteArraySet",
     "ConcurrentLinkedDeque",
@@ -231,7 +231,7 @@
     "Arena",
     "Sentinel Node"
   ],
-  "tier3": [
+  "deep": [
     "Inverted Index",
     "BK-Tree",
     "HNSW Graph",
@@ -342,7 +342,7 @@
     "Tabulation Hashing",
     "Coalesced Hashing"
   ],
-  "tier4": [
+  "abyss": [
     "Threaded Binary Tree",
     "Skew Binary Random-Access List",
     "Loser Tree",

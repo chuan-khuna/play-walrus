@@ -1,6 +1,6 @@
 {
   "question": "Name a git command, subcommand or option",
-  "tier1": [
+  "shallows": [
     "git add",
     "git commit",
     "git push",
@@ -106,7 +106,7 @@
     "git rebase --abort",
     "git help"
   ],
-  "tier2": [
+  "reef": [
     "git worktree",
     "git archive",
     "git bundle",
@@ -212,7 +212,7 @@
     "git commit --all",
     "git commit --message"
   ],
-  "tier3": [
+  "deep": [
     "git rebase --onto",
     "git rebase --autosquash",
     "git rebase --root",
@@ -315,7 +315,7 @@
     "git clone --recurse-submodules",
     "git clone --template"
   ],
-  "tier4": [
+  "abyss": [
     "git submodule add",
     "git submodule update",
     "git submodule init",

@@ -1,6 +1,6 @@
 {
   "question": "Name a network protocol or standard",
-  "tier1": [
+  "shallows": [
     "HTTP",
     "HTTPS",
     "TCP",
@@ -108,7 +108,7 @@
     "TLS 1.3",
     "RSS"
   ],
-  "tier2": [
+  "reef": [
     "TLS 1.2",
     "TLS 1.0",
     "SSL 3.0",
@@ -310,7 +310,7 @@
     "OData",
     "HATEOAS"
   ],
-  "tier3": [
+  "deep": [
     "TCP Selective Acknowledgment",
     "TCP Window Scaling",
     "TCP BBR",
@@ -534,7 +534,7 @@
     "XOAUTH2",
     "OAUTHBEARER"
   ],
-  "tier4": [
+  "abyss": [
     "ST2",
     "ST-II",
     "IPX",

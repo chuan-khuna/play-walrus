@@ -1,6 +1,6 @@
 {
   "question": "Name a browser Web API or DOM interface",
-  "tier1": [
+  "shallows": [
     "fetch",
     "DOM",
     "localStorage",
@@ -103,7 +103,7 @@
     "atob",
     "btoa"
   ],
-  "tier2": [
+  "reef": [
     "Cache API",
     "Cache Storage",
     "Background Sync API",
@@ -223,7 +223,7 @@
     "Selection API",
     "Web Speech API"
   ],
-  "tier3": [
+  "deep": [
     "PasswordCredential",
     "FederatedCredential",
     "Trusted Types API",
@@ -331,7 +331,7 @@
     "CryptoKey",
     "Observable API"
   ],
-  "tier4": [
+  "abyss": [
     "HTMLAllCollection",
     "document.all",
     "HTMLFrameSetElement",

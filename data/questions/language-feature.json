@@ -1,6 +1,6 @@
 {
   "question": "Name a programming language feature or concept",
-  "tier1": [
+  "shallows": [
     "Variables",
     "Functions",
     "Loops",
@@ -105,7 +105,7 @@
     "Procedural programming",
     "Declarative programming"
   ],
-  "tier2": [
+  "reef": [
     "Duck typing",
     "Type erasure",
     "Monomorphization",
@@ -224,7 +224,7 @@
     "Assertions",
     "Design by contract"
   ],
-  "tier3": [
+  "deep": [
     "Continuations",
     "Call with current continuation",
     "Delimited continuations",
@@ -340,7 +340,7 @@
     "Reader macros",
     "Symbol macros"
   ],
-  "tier4": [
+  "abyss": [
     "Call by push value",
     "Call by future",
     "Call by macro expansion",

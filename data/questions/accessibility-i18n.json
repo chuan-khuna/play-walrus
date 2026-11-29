@@ -1,6 +1,6 @@
 {
   "question": "Name an accessibility, internationalization or localization term or tool",
-  "tier1": [
+  "shallows": [
     "ARIA",
     "WCAG",
     "Unicode",
@@ -106,7 +106,7 @@
     "Focus Ring",
     "Focus Trap"
   ],
-  "tier2": [
+  "reef": [
     "Alt Attribute",
     "Aria Hidden",
     "Aria Describedby",
@@ -231,7 +231,7 @@
     "Tab Key",
     "Language Switcher"
   ],
-  "tier3": [
+  "deep": [
     "Transcreation",
     "Glossary",
     "Style Guide",
@@ -334,7 +334,7 @@
     "Olson Database",
     "Daylight Saving Time"
   ],
-  "tier4": [
+  "abyss": [
     "Pseudolocale",
     "en-XA",
     "ar-XB",

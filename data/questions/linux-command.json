@@ -1,6 +1,6 @@
 {
   "question": "Name a Linux or Unix command",
-  "tier1": [
+  "shallows": [
     "ls",
     "cd",
     "pwd",
@@ -109,7 +109,7 @@
     "rsync",
     "git"
   ],
-  "tier2": [
+  "reef": [
     "lsof",
     "ss",
     "nslookup",
@@ -231,7 +231,7 @@
     "make",
     "gcc"
   ],
-  "tier3": [
+  "deep": [
     "ionice",
     "taskset",
     "chrt",
@@ -355,7 +355,7 @@
     "hdparm",
     "badblocks"
   ],
-  "tier4": [
+  "abyss": [
     "ed",
     "ex",
     "m4",

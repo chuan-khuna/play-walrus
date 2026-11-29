@@ -1,6 +1,6 @@
 {
   "question": "Name a Go standard library package or popular Go module",
-  "tier1": [
+  "shallows": [
     "fmt",
     "net/http",
     "os",
@@ -106,7 +106,7 @@
     "maps",
     "embed"
   ],
-  "tier2": [
+  "reef": [
     "net/http/httptest",
     "net/http/httputil",
     "net/http/pprof",
@@ -216,7 +216,7 @@
     "x/lint",
     "x/perf"
   ],
-  "tier3": [
+  "deep": [
     "errgroup",
     "singleflight",
     "semaphore",
@@ -325,7 +325,7 @@
     "migrate",
     "dbmate"
   ],
-  "tier4": [
+  "abyss": [
     "go-sqlmock",
     "pgxmock",
     "miniredis",

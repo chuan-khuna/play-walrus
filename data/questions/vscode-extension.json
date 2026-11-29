@@ -1,6 +1,6 @@
 {
   "question": "Name a VS Code extension",
-  "tier1": [
+  "shallows": [
     "Prettier",
     "ESLint",
     "GitLens",
@@ -105,7 +105,7 @@
     "Git Graph",
     "Git History"
   ],
-  "tier2": [
+  "reef": [
     "GitHub Actions",
     "GitHub Repositories",
     "Azure Tools",
@@ -235,7 +235,7 @@
     "NgRx Snippets",
     "Svelte Intellisense"
   ],
-  "tier3": [
+  "deep": [
     "Bracket Pair Colorization Toggler",
     "Rainbow Brackets",
     "Rainbow Fart",
@@ -345,7 +345,7 @@
     "Qwik",
     "Lit Plugin"
   ],
-  "tier4": [
+  "abyss": [
     "Vscode-pets",
     "Power Mode",
     "Activate Power Mode",

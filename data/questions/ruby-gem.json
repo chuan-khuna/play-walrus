@@ -1,6 +1,6 @@
 {
   "question": "Name a Ruby gem or Ruby standard library item",
-  "tier1": [
+  "shallows": [
     "Rails",
     "RSpec",
     "Bundler",
@@ -109,7 +109,7 @@
     "Benchmark",
     "URI"
   ],
-  "tier2": [
+  "reef": [
     "Method",
     "Rational",
     "Complex",
@@ -218,7 +218,7 @@
     "Shrine",
     "Kamal"
   ],
-  "tier3": [
+  "deep": [
     "dry-validation",
     "dry-types",
     "dry-monads",
@@ -335,7 +335,7 @@
     "Loofah",
     "Rack::Test"
   ],
-  "tier4": [
+  "abyss": [
     "Rake::TestTask",
     "ObjectSpace::WeakKeyMap",
     "Process::Status",

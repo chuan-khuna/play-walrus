@@ -1,6 +1,6 @@
 {
   "question": "Name a Python standard library module or submodule",
-  "tier1": [
+  "shallows": [
     "os",
     "sys",
     "json",
@@ -108,7 +108,7 @@
     "tomllib",
     "bz2"
   ],
-  "tier2": [
+  "reef": [
     "binascii",
     "cmd",
     "code",
@@ -212,7 +212,7 @@
     "tkinter.messagebox",
     "tkinter.filedialog"
   ],
-  "tier3": [
+  "deep": [
     "asyncio.subprocess",
     "asyncio.queues",
     "asyncio.tasks",
@@ -326,7 +326,7 @@
     "string.templatelib",
     "marshal"
   ],
-  "tier4": [
+  "abyss": [
     "aifc",
     "audioop",
     "chunk",

@@ -1,6 +1,6 @@
 {
   "question": "Name a programming language",
-  "tier1": [
+  "shallows": [
     "Python",
     "JavaScript",
     "Java",
@@ -108,7 +108,7 @@
     "Objective-C++",
     "Visual FoxPro"
   ],
-  "tier2": [
+  "reef": [
     "AppleScript",
     "Ballerina",
     "BCPL",
@@ -219,7 +219,7 @@
     "Isabelle",
     "Xtend"
   ],
-  "tier3": [
+  "deep": [
     "ABC",
     "Alice",
     "AmbientTalk",
@@ -351,7 +351,7 @@
     "JCL",
     "MDX"
   ],
-  "tier4": [
+  "abyss": [
     "Acme",
     "Aldor",
     "Algol 68",

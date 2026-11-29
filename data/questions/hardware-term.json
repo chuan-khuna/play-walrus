@@ -1,6 +1,6 @@
 {
   "question": "Name a CPU, instruction, hardware or computer architecture term",
-  "tier1": [
+  "shallows": [
     "CPU",
     "GPU",
     "RAM",
@@ -103,7 +103,7 @@
     "CUDA",
     "VRAM"
   ],
-  "tier2": [
+  "reef": [
     "MOV",
     "ADD",
     "JMP",
@@ -221,7 +221,7 @@
     "FinFET",
     "Process Node"
   ],
-  "tier3": [
+  "deep": [
     "Zen 4",
     "Zen 5",
     "Golden Cove",
@@ -337,7 +337,7 @@
     "ReRAM",
     "FeRAM"
   ],
-  "tier4": [
+  "abyss": [
     "CPUID",
     "RDTSC",
     "RDRAND",

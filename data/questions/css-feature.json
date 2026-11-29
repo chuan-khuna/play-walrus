@@ -1,6 +1,6 @@
 {
   "question": "Name a CSS property, selector, function or at-rule",
-  "tier1": [
+  "shallows": [
     "color",
     "background",
     "background-color",
@@ -107,7 +107,7 @@
     "px",
     "supports"
   ],
-  "tier2": [
+  "reef": [
     "align-content",
     "align-self",
     "justify-items",
@@ -243,7 +243,7 @@
     "cm",
     "deg"
   ],
-  "tier3": [
+  "deep": [
     "first-letter",
     "first-line",
     "marker",
@@ -355,7 +355,7 @@
     "contain-intrinsic-size",
     "content-visibility"
   ],
-  "tier4": [
+  "abyss": [
     "ruby-position",
     "ruby-align",
     "text-combine-upright",

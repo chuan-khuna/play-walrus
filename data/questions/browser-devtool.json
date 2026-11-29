@@ -1,6 +1,6 @@
 {
   "question": "Name a browser, browser feature or browser developer tool",
-  "tier1": [
+  "shallows": [
     "Chrome",
     "Firefox",
     "Safari",
@@ -112,7 +112,7 @@
     "Lighthouse Report",
     "Web Vitals"
   ],
-  "tier2": [
+  "reef": [
     "Performance Profiler",
     "Flame Chart",
     "Call Tree",
@@ -264,7 +264,7 @@
     "Mosaic",
     "Konqueror"
   ],
-  "tier3": [
+  "deep": [
     "WebDriver",
     "Chrome DevTools Protocol",
     "Remote Debugging Protocol",
@@ -433,7 +433,7 @@
     "Firefox Photon",
     "Firefox Containers"
   ],
-  "tier4": [
+  "abyss": [
     "Chrome Protocol Viewer",
     "CDP Domains",
     "Page Domain",

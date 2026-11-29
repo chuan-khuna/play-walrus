@@ -1,6 +1,6 @@
 {
   "question": "Name a concurrency, parallelism or async term or primitive",
-  "tier1": [
+  "shallows": [
     "Thread",
     "Process",
     "Mutex",
@@ -105,7 +105,7 @@
     "Dining philosophers",
     "Fork join"
   ],
-  "tier2": [
+  "reef": [
     "Futures and promises",
     "Promise.all",
     "Promise.race",
@@ -217,7 +217,7 @@
     "Thundering herd",
     "Convoy effect"
   ],
-  "tier3": [
+  "deep": [
     "Software transactional memory",
     "Hazard pointers",
     "Epoch-based reclamation",
@@ -327,7 +327,7 @@
     "Speculative execution",
     "Out-of-order execution"
   ],
-  "tier4": [
+  "abyss": [
     "Peterson's algorithm",
     "Dekker's algorithm",
     "Lamport's bakery algorithm",

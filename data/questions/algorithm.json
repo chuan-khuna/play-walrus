@@ -1,6 +1,6 @@
 {
   "question": "Name an algorithm",
-  "tier1": [
+  "shallows": [
     "Binary Search",
     "Linear Search",
     "Quick Sort",
@@ -105,7 +105,7 @@
     "Floyd's Cycle Detection",
     "Reservoir Sampling"
   ],
-  "tier2": [
+  "reef": [
     "Strassen's Algorithm",
     "Edmonds-Karp",
     "Dinic's Algorithm",
@@ -216,7 +216,7 @@
     "Bresenham's Line Algorithm",
     "Perlin Noise"
   ],
-  "tier3": [
+  "deep": [
     "Welzl's Algorithm",
     "Chan's Algorithm",
     "Quickhull",
@@ -332,7 +332,7 @@
     "RANSAC",
     "Floyd-Steinberg Dithering"
   ],
-  "tier4": [
+  "abyss": [
     "Brent's Algorithm",
     "Bailey-Borwein-Plouffe",
     "Chudnovsky Algorithm",

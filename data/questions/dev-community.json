@@ -1,6 +1,6 @@
 {
   "question": "Name a developer conference, community, website or newsletter",
-  "tier1": [
+  "shallows": [
     "Stack Overflow",
     "GitHub",
     "Reddit",
@@ -105,7 +105,7 @@
     "Hackernoon",
     "Towards Data Science"
   ],
-  "tier2": [
+  "reef": [
     "JavaScript Weekly",
     "Node Weekly",
     "React Status",
@@ -218,7 +218,7 @@
     "AtCoder",
     "Hacker Earth"
   ],
-  "tier3": [
+  "deep": [
     "Lambda the Ultimate",
     "Planet Lisp",
     "Planet Python",
@@ -334,7 +334,7 @@
     "TryHackMe",
     "PicoCTF"
   ],
-  "tier4": [
+  "abyss": [
     "Peepcode",
     "Railscasts",
     "Destroy All Software",

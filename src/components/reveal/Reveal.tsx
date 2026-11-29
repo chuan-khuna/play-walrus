@@ -1,14 +1,12 @@
 "use client";
 
-import { Button } from "../ui/Button";
 import { Tag } from "../ui/Tag";
-import { useEffect, useId, useState } from "react";
+import { Terminal } from "../ui/Terminal";
+import { useEffect, useState } from "react";
 import { revealGame } from "../../../app/actions";
 import type { RevealedQuestion } from "@/lib/api";
 import { hitOf, promptTier, type PromptRecord } from "@/lib/game";
 import { TIER_LABELS, TIER_POINTS, TIERS, type Tier } from "@/lib/scoring";
-
-const PREVIEW = 12;
 
 export function tierTag(tier: Tier) {
   return (
@@ -18,95 +16,89 @@ export function tierTag(tier: Tier) {
   );
 }
 
-function TierList({
-  tier,
-  answers,
-  hit,
+const tierNote = (tier: Tier, count?: number) => (
+  <span className={`note t${tier}`}>
+    # {TIER_LABELS[tier]} +{TIER_POINTS[tier]}
+    {count !== undefined && ` · ${count} answers`}
+  </span>
+);
+
+function outcomeText(prompt: PromptRecord): string {
+  if (prompt.timedOut) return "time's up";
+  if (prompt.skipped) return "skipped";
+  return "no answer";
+}
+
+/** One row per prompt: the question, what the player said, and the tier it scored. */
+function YourAnswers({
+  prompts,
+  titles,
 }: {
-  tier: Tier;
-  answers: readonly string[];
-  hit: string | undefined;
+  prompts: readonly PromptRecord[];
+  titles: ReadonlyMap<string, string>;
 }) {
-  const [all, setAll] = useState(false);
-  const shown = answers.filter((a, i) => all || i < PREVIEW || a === hit);
-  const hidden = answers.length - shown.length;
   return (
-    <section className="tier">
-      <h4>
-        {tierTag(tier)} <span className="count">{answers.length} answers</span>
-      </h4>
-      <ul className="chips">
-        {shown.map((a) => (
-          <li
-            key={a}
-            className={a === hit ? `chip t${tier} hit` : `chip t${tier}`}
-          >
-            {a}
-            {a === hit && <b> (your answer)</b>}
+    <ol className="yours">
+      {prompts.map((p, i) => {
+        const tier = promptTier(p);
+        const hit = hitOf(p);
+        const misses = p.attempts.filter((a) => a.outcome === "miss");
+        return (
+          <li key={p.slug}>
+            <p className="yours-q">
+              <span className="ps">&gt;&gt;&gt;</span>{" "}
+              {titles.get(p.slug) ?? p.slug}
+            </p>
+            <p className="yours-a">
+              {hit ? (
+                <b className={`t${tier}`}>&quot;{hit.canonical}&quot;</b>
+              ) : (
+                <span className="muted">{outcomeText(p)}</span>
+              )}{" "}
+              {tier > 0 ? (
+                tierNote(tier as Tier)
+              ) : (
+                <span className="note t0"># miss +0</span>
+              )}
+            </p>
+            {misses.length > 0 && (
+              <p className="yours-tried">
+                tried: <s>{misses.map((m) => m.text).join(", ")}</s>
+              </p>
+            )}
           </li>
-        ))}
-      </ul>
-      {(hidden > 0 || all) && answers.length > PREVIEW && (
-        <Button small aria-expanded={all} onClick={() => setAll(!all)}>
-          {all ? "Show fewer" : `Show all ${answers.length}`}
-        </Button>
-      )}
-    </section>
+        );
+      })}
+    </ol>
   );
 }
 
-function Block({
+/** Every answer of one prompt, tier by tier, as running text. The player's own answer is marked. */
+function Sheet({
   prompt,
   revealed,
 }: {
   prompt: PromptRecord;
   revealed: RevealedQuestion | undefined;
 }) {
-  const tier = promptTier(prompt);
-  const hit = hitOf(prompt);
+  const hit = hitOf(prompt)?.canonical;
   return (
-    <article className="rv">
-      <h3>
-        <span className="ps">&gt;&gt;&gt;</span>{" "}
-        {revealed?.question ?? prompt.slug}
-      </h3>
-      <p className="rv-out">
-        {tier > 0 ? (
-          <>
-            {tierTag(tier as Tier)} <b>+{TIER_POINTS[tier]}</b>
-          </>
-        ) : (
-          <Tag>
-            {prompt.timedOut
-              ? "time's up"
-              : prompt.skipped
-                ? "skipped"
-                : "no answer"}
-          </Tag>
-        )}
-      </p>
-      {prompt.attempts.length > 0 && (
-        <ol className="attempts" aria-label="Your attempts">
-          {prompt.attempts.map((a, i) => (
-            <li key={i}>
-              <span className={a.outcome === "hit" ? "ok" : "no"}>
-                {a.outcome === "hit" ? "hit" : "miss"}
-              </span>{" "}
-              {a.text}
-            </li>
-          ))}
-        </ol>
-      )}
+    <details className="sheet">
+      <summary>{revealed?.question ?? prompt.slug}</summary>
       {revealed &&
         TIERS.map((t) => (
-          <TierList
-            key={t}
-            tier={t}
-            answers={revealed.tiers[t]}
-            hit={hit?.canonical}
-          />
+          <p key={t} className="sheet-tier">
+            {tierNote(t, revealed.tiers[t].length)}
+            <br />
+            {revealed.tiers[t].map((a, i) => (
+              <span key={a}>
+                {i > 0 && ", "}
+                {a === hit ? <mark className={`mine t${t}`}>{a}</mark> : a}
+              </span>
+            ))}
+          </p>
         ))}
-    </article>
+    </details>
   );
 }
 
@@ -117,7 +109,6 @@ type Loaded =
 
 export function Reveal({ prompts }: { prompts: readonly PromptRecord[] }) {
   const [loaded, setLoaded] = useState<Loaded>({ status: "loading" });
-  const titleId = useId();
   const slugKey = prompts.map((p) => p.slug).join(",");
 
   useEffect(() => {
@@ -140,24 +131,39 @@ export function Reveal({ prompts }: { prompts: readonly PromptRecord[] }) {
   }, [slugKey]);
 
   return (
-    <section className="reveal" aria-labelledby={titleId}>
-      <h2 id={titleId}>Reveal</h2>
-      {loaded.status === "loading" && (
-        <p role="status">Loading the answers...</p>
-      )}
-      {loaded.status === "failed" && (
-        <p className="error" role="alert">
-          Could not load the answers for this game.
+    <Terminal title="reveal.log" label="Reveal" nested>
+      <div className="screen reveal">
+        <p className="repl">
+          <span className="ps">&gt;&gt;&gt;</span> walrus.reveal()
         </p>
-      )}
-      {loaded.status === "ok" &&
-        prompts.map((p) => (
-          <Block
-            key={p.slug}
-            prompt={p}
-            revealed={loaded.questions.find((q) => q.slug === p.slug)}
-          />
-        ))}
-    </section>
+        {loaded.status === "loading" && (
+          <p role="status">Loading the answers...</p>
+        )}
+        {loaded.status === "failed" && (
+          <p className="error" role="alert">
+            Could not load the answers for this game.
+          </p>
+        )}
+        {loaded.status === "ok" && (
+          <>
+            <h3 className="reveal-sub">Your answers</h3>
+            <YourAnswers
+              prompts={prompts}
+              titles={
+                new Map(loaded.questions.map((q) => [q.slug, q.question]))
+              }
+            />
+            <h3 className="reveal-sub">Full answer sheets</h3>
+            {prompts.map((p) => (
+              <Sheet
+                key={p.slug}
+                prompt={p}
+                revealed={loaded.questions.find((q) => q.slug === p.slug)}
+              />
+            ))}
+          </>
+        )}
+      </div>
+    </Terminal>
   );
 }

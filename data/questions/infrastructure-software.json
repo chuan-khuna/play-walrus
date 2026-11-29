@@ -1,6 +1,6 @@
 {
   "question": "Name a piece of infrastructure software such as a queue, cache, proxy or search engine",
-  "tier1": [
+  "shallows": [
     "Redis",
     "Kafka",
     "RabbitMQ",
@@ -112,7 +112,7 @@
     "Let's Encrypt",
     "Certbot"
   ],
-  "tier2": [
+  "reef": [
     "Apache Traffic Server",
     "Apache Camel",
     "Apache Storm",
@@ -270,7 +270,7 @@
     "OpenRC",
     "launchd"
   ],
-  "tier3": [
+  "deep": [
     "Apache Hadoop YARN",
     "Apache Oozie",
     "Apache Sqoop",
@@ -490,7 +490,7 @@
     "OpenDKIM",
     "OpenDMARC"
   ],
-  "tier4": [
+  "abyss": [
     "Apache Gobblin",
     "Apache Falcon",
     "Apache Aurora",

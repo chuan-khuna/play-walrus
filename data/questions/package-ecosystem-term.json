@@ -1,6 +1,6 @@
 {
   "question": "Name a software packaging, distribution, versioning or release term or tool",
-  "tier1": [
+  "shallows": [
     "npm",
     "pip",
     "Docker",
@@ -109,7 +109,7 @@
     "Caret",
     "Tilde"
   ],
-  "tier2": [
+  "reef": [
     "Calendar Versioning",
     "CalVer",
     "Conventional Commits",
@@ -231,7 +231,7 @@
     "Copr",
     "Open Build Service"
   ],
-  "tier3": [
+  "deep": [
     "Debian Package",
     "control file",
     "debian/rules",
@@ -350,7 +350,7 @@
     "CVE",
     "Advisory Database"
   ],
-  "tier4": [
+  "abyss": [
     "Epoch",
     "Version Epoch",
     "Local Version Identifier",

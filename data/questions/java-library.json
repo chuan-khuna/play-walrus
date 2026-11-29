@@ -1,6 +1,6 @@
 {
   "question": "Name a Java library, framework or JDK class",
-  "tier1": [
+  "shallows": [
     "String",
     "Object",
     "List",
@@ -108,7 +108,7 @@
     "JavaFX",
     "Selenium"
   ],
-  "tier2": [
+  "reef": [
     "Spring MVC",
     "Spring Data",
     "Spring Security",
@@ -226,7 +226,7 @@
     "Tapestry",
     "Grails"
   ],
-  "tier3": [
+  "deep": [
     "StringBuffer",
     "StringJoiner",
     "StringTokenizer",
@@ -360,7 +360,7 @@
     "BiFunction",
     "UnaryOperator"
   ],
-  "tier4": [
+  "abyss": [
     "Apache Shiro",
     "Apache Velocity",
     "Apache Struts",

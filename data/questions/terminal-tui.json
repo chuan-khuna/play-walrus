@@ -1,6 +1,6 @@
 {
   "question": "Name a terminal emulator, shell, TUI program or terminal feature",
-  "tier1": [
+  "shallows": [
     "Bash",
     "Zsh",
     "PowerShell",
@@ -115,7 +115,7 @@
     "df",
     "du"
   ],
-  "tier2": [
+  "reef": [
     "Readline",
     "ncurses",
     "curses",
@@ -228,7 +228,7 @@
     "Restricted Shell",
     "rbash"
   ],
-  "tier3": [
+  "deep": [
     "Bubble Tea",
     "Lip Gloss",
     "Bubbles",
@@ -362,7 +362,7 @@
     "DEC Private Modes",
     "DECSET"
   ],
-  "tier4": [
+  "abyss": [
     "Rio",
     "Foot",
     "St",

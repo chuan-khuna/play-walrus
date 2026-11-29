@@ -1,6 +1,6 @@
 {
   "question": "Name a developer-focused product or platform",
-  "tier1": [
+  "shallows": [
     "GitHub",
     "GitLab",
     "Bitbucket",
@@ -118,7 +118,7 @@
     "v0",
     "Perplexity"
   ],
-  "tier2": [
+  "reef": [
     "Bitrise",
     "Fastly",
     "Akamai",
@@ -347,7 +347,7 @@
     "Anaconda",
     "Conda"
   ],
-  "tier3": [
+  "deep": [
     "Appwrite",
     "Nhost",
     "Hasura",
@@ -549,7 +549,7 @@
     "Thanks.dev",
     "Liberapay"
   ],
-  "tier4": [
+  "abyss": [
     "Gitter",
     "Keybase",
     "Cloud9",

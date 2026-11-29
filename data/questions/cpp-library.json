@@ -1,6 +1,6 @@
 {
   "question": "Name a C or C++ library, standard header or standard library function",
-  "tier1": [
+  "shallows": [
     "stdio.h",
     "stdlib.h",
     "string.h",
@@ -115,7 +115,7 @@
     "pthread.h",
     "unistd.h"
   ],
-  "tier2": [
+  "reef": [
     "toupper",
     "tolower",
     "isalpha",
@@ -251,7 +251,7 @@
     "std::transform",
     "std::accumulate"
   ],
-  "tier3": [
+  "deep": [
     "for_each",
     "copy_if",
     "remove_if",
@@ -367,7 +367,7 @@
     "GLM",
     "Vulkan"
   ],
-  "tier4": [
+  "abyss": [
     "mi_malloc",
     "jemalloc",
     "tcmalloc",

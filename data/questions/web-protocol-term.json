@@ -1,6 +1,6 @@
 {
   "question": "Name an HTTP header, status code, MIME type or web standard",
-  "tier1": [
+  "shallows": [
     "Content-Type",
     "Authorization",
     "Accept",
@@ -116,7 +116,7 @@
     "DELETE",
     "HEAD"
   ],
-  "tier2": [
+  "reef": [
     "Accept-Language",
     "Accept-Charset",
     "Accept-Ranges",
@@ -346,7 +346,7 @@
     "Content-MD5",
     "SOAPAction"
   ],
-  "tier3": [
+  "deep": [
     "Accept-Push-Policy",
     "Accept-Signature",
     "Accept-Datetime",
@@ -506,7 +506,7 @@
     "599 Network Connect Timeout Error",
     "299 Miscellaneous Persistent Warning"
   ],
-  "tier4": [
+  "abyss": [
     "application/vnd.api+json",
     "application/hal+json",
     "application/problem+json",

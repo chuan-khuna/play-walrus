@@ -1,6 +1,6 @@
 {
   "question": "Name an error, exception or status message programmers see in any language",
-  "tier1": [
+  "shallows": [
     "NullPointerException",
     "Segmentation fault",
     "404 Not Found",
@@ -113,7 +113,7 @@
     "Internal Server Error",
     "Not found"
   ],
-  "tier2": [
+  "reef": [
     "EOFError",
     "ConnectionError",
     "ConnectionRefusedError",
@@ -295,7 +295,7 @@
     "This site can't be reached",
     "MODULE_NOT_FOUND"
   ],
-  "tier3": [
+  "deep": [
     "panic: runtime error",
     "index out of range",
     "nil pointer dereference",
@@ -464,7 +464,7 @@
     "Cross-device link",
     "Interrupted system call"
   ],
-  "tier4": [
+  "abyss": [
     "Guru Meditation",
     "Red Screen of Death",
     "Sad Mac",

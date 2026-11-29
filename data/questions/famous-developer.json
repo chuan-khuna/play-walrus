@@ -1,6 +1,6 @@
 {
   "question": "Name a famous programmer, computer scientist or tech founder",
-  "tier1": [
+  "shallows": [
     "Linus Torvalds",
     "Bill Gates",
     "Steve Jobs",
@@ -109,7 +109,7 @@
     "Ginni Rometty",
     "Lisa Su"
   ],
-  "tier2": [
+  "reef": [
     "Bill Joy",
     "Eric Raymond",
     "Bram Moolenaar",
@@ -270,7 +270,7 @@
     "Wes Bos",
     "Kent C. Dodds"
   ],
-  "tier3": [
+  "deep": [
     "Butler Lampson",
     "Charles Thacker",
     "Ivan Sutherland",
@@ -392,7 +392,7 @@
     "Larry Constantine",
     "Michael Jackson"
   ],
-  "tier4": [
+  "abyss": [
     "Rózsa Péter",
     "Dorothy Vaughan",
     "Mary Jackson",

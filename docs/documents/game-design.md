@@ -15,7 +15,7 @@ A Next.js App Router app in TypeScript. Domain logic is pure modules in `src/lib
 ## Data
 
 - `data/questions.json` is an array of `{ slug, question }`. It is the only data file the browser receives, as page props.
-- `data/questions/<slug>.json` is `{ question, tier1, tier2, tier3, tier4 }`. Each tier has at least 100 answers. Tier 1 is the most common, tier 4 the rarest.
+- `data/questions/<slug>.json` is `{ question, shallows, reef, deep, abyss }`, the four tiers from most common to rarest. Each tier has at least 100 answers. `TIER_KEYS` in `src/lib/scoring.ts` maps tier 1 to 4 onto these keys.
 - `bun run validate` checks all of it and exits non-zero with a per-question failure list.
 
 ## Answers stay on the server

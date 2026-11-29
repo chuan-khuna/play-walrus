@@ -1,6 +1,6 @@
 {
   "question": "Name a mobile app development term, tool, API or platform feature",
-  "tier1": [
+  "shallows": [
     "iOS",
     "Android",
     "Swift",
@@ -113,7 +113,7 @@
     "Code Signing",
     "Crashlytics"
   ],
-  "tier2": [
+  "reef": [
     "Fastlane",
     "Bitrise",
     "Codemagic",
@@ -271,7 +271,7 @@
     "App Standby",
     "Battery Optimization"
   ],
-  "tier3": [
+  "deep": [
     "Jetpack Glance",
     "Wear OS",
     "watchOS",
@@ -410,7 +410,7 @@
     "Run Loop",
     "NSRunLoop"
   ],
-  "tier4": [
+  "abyss": [
     "Entitlements",
     "App Groups",
     "Keychain Sharing",

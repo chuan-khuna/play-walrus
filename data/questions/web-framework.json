@@ -1,6 +1,6 @@
 {
   "question": "Name a web framework in any language",
-  "tier1": [
+  "shallows": [
     "Django",
     "Flask",
     "Rails",
@@ -103,7 +103,7 @@
     "ASP.NET Web API",
     "Ionic"
   ],
-  "tier2": [
+  "reef": [
     "Ratpack",
     "Helidon",
     "Wicket",
@@ -207,7 +207,7 @@
     "Dart Frog",
     "Serverpod"
   ],
-  "tier3": [
+  "deep": [
     "Aura PHP",
     "Lithium",
     "Flight",
@@ -330,7 +330,7 @@
     "Woo",
     "Utopian"
   ],
-  "tier4": [
+  "abyss": [
     "Seaside",
     "Iliad",
     "Aida Web",

@@ -1,6 +1,6 @@
 {
   "question": "Name an Azure or Google Cloud service or feature",
-  "tier1": [
+  "shallows": [
     "Azure Functions",
     "Azure DevOps",
     "Azure Active Directory",
@@ -128,7 +128,7 @@
     "reCAPTCHA Enterprise",
     "Security Command Center"
   ],
-  "tier2": [
+  "reef": [
     "Azure Service Fabric",
     "Azure Batch",
     "Azure Virtual Machine Scale Sets",
@@ -305,7 +305,7 @@
     "Web Security Scanner",
     "Chronicle"
   ],
-  "tier3": [
+  "deep": [
     "Cloud Run Jobs",
     "Cloud Functions 2nd Gen",
     "App Engine Flexible Environment",
@@ -530,7 +530,7 @@
     "Infrastructure Manager",
     "Deployment Manager"
   ],
-  "tier4": [
+  "abyss": [
     "Azure Automanage",
     "Azure Maintenance Configurations",
     "Azure Policy Guest Configuration",

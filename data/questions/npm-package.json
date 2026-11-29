@@ -1,6 +1,6 @@
 {
   "question": "Name a package on npm",
-  "tier1": [
+  "shallows": [
     "react",
     "lodash",
     "express",
@@ -111,7 +111,7 @@
     "is-odd",
     "is-even"
   ],
-  "tier2": [
+  "reef": [
     "classnames",
     "prop-types",
     "react-native",
@@ -224,7 +224,7 @@
     "prismjs",
     "shiki"
   ],
-  "tier3": [
+  "deep": [
     "pino",
     "winston",
     "bunyan",
@@ -343,7 +343,7 @@
     "is-plain-object",
     "kind-of"
   ],
-  "tier4": [
+  "abyss": [
     "is-thirteen",
     "is-sorted",
     "is-buffer",

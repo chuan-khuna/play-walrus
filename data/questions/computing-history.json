@@ -1,6 +1,6 @@
 {
   "question": "Name a historic computer, product or milestone in computing history",
-  "tier1": [
+  "shallows": [
     "ENIAC",
     "Apple II",
     "Macintosh",
@@ -110,7 +110,7 @@
     "Quantum computer",
     "Artificial intelligence"
   ],
-  "tier2": [
+  "reef": [
     "IBM System/360",
     "IBM 701",
     "IBM 5150",
@@ -222,7 +222,7 @@
     "Apple 1984 ad",
     "Browser wars"
   ],
-  "tier3": [
+  "deep": [
     "Whirlwind",
     "SAGE",
     "SAGE air defense",
@@ -329,7 +329,7 @@
     "PLATO",
     "TUTOR"
   ],
-  "tier4": [
+  "abyss": [
     "Bombe",
     "Turing-Welchman Bombe",
     "Lorenz cipher",

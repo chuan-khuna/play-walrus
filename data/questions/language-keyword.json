@@ -1,6 +1,6 @@
 {
   "question": "Name a keyword, reserved word or built-in function in any programming language",
-  "tier1": [
+  "shallows": [
     "if",
     "else",
     "for",
@@ -112,7 +112,7 @@
     "template",
     "virtual"
   ],
-  "tier2": [
+  "reef": [
     "nonlocal",
     "isinstance",
     "enumerate",
@@ -265,7 +265,7 @@
     "crossinline",
     "noinline"
   ],
-  "tier3": [
+  "deep": [
     "lock",
     "checked",
     "unchecked",
@@ -409,7 +409,7 @@
     "stderr",
     "atexit"
   ],
-  "tier4": [
+  "abyss": [
     "COMEFROM",
     "ALTER",
     "PERFORM",

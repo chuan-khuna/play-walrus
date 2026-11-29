@@ -1,6 +1,6 @@
 {
   "question": "Name a CSS framework, UI component library or design system",
-  "tier1": [
+  "shallows": [
     "Bootstrap",
     "Tailwind CSS",
     "Material UI",
@@ -105,7 +105,7 @@
     "Material Design 3",
     "Fluent 2"
   ],
-  "tier2": [
+  "reef": [
     "Lightning Web Components",
     "Taiga UI",
     "Spartan UI",
@@ -209,7 +209,7 @@
     "Flowbite React",
     "Radix Primitives"
   ],
-  "tier3": [
+  "deep": [
     "UI Kitten",
     "React Native Elements",
     "React Native UI Lib",
@@ -316,7 +316,7 @@
     "Foundation Sites",
     "Eva Design System"
   ],
-  "tier4": [
+  "abyss": [
     "Bootflat",
     "Flat UI",
     "Kube",

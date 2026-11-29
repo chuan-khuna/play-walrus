@@ -1,6 +1,6 @@
 {
   "question": "Name a command-line tool on any OS",
-  "tier1": [
+  "shallows": [
     "git",
     "npm",
     "pip",
@@ -116,7 +116,7 @@
     "df",
     "du"
   ],
-  "tier2": [
+  "reef": [
     "ripgrep",
     "fd",
     "bat",
@@ -266,7 +266,7 @@
     "playwright",
     "puppeteer"
   ],
-  "tier3": [
+  "deep": [
     "entr",
     "watchexec",
     "just",
@@ -405,7 +405,7 @@
     "localtunnel",
     "bore"
   ],
-  "tier4": [
+  "abyss": [
     "ed",
     "ex",
     "acme",

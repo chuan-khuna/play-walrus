@@ -1,6 +1,6 @@
 {
   "question": "Name a software engineering practice, methodology or process term",
-  "tier1": [
+  "shallows": [
     "Sprint Backlog",
     "Kanban Board",
     "Agile Manifesto",
@@ -103,7 +103,7 @@
     "Bug Triage",
     "Issue Tracking"
   ],
-  "tier2": [
+  "reef": [
     "Scrum of Scrums",
     "SAFe",
     "Large-Scale Scrum",
@@ -225,7 +225,7 @@
     "Code Inspection",
     "Fagan Inspection"
   ],
-  "tier3": [
+  "deep": [
     "Cynefin Framework",
     "Wardley Mapping",
     "Team Topologies",
@@ -335,7 +335,7 @@
     "Fist of Five",
     "Dot Voting"
   ],
-  "tier4": [
+  "abyss": [
     "Crystal Clear",
     "Crystal Orange",
     "Adaptive Software Development",

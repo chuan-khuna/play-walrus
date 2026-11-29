@@ -66,7 +66,7 @@ describe("suggest", () => {
     expect(performance.now() - t0).toBeLessThan(1500);
   });
   test("works on a built index", () => {
-    const q: QuestionFile = { question: "q", tier1: ["Python"], tier2: ["Pytho"], tier3: [], tier4: [] };
+    const q: QuestionFile = { question: "q", shallows: ["Python"], reef: ["Pytho"], deep: [], abyss: [] };
     expect(suggest("pythonn", buildAnswerIndex(q).values())).toEqual(["Python", "Pytho"]);
   });
 });

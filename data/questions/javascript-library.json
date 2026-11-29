@@ -1,6 +1,6 @@
 {
   "question": "Name a JavaScript or TypeScript library or framework",
-  "tier1": [
+  "shallows": [
     "React",
     "Vue",
     "Angular",
@@ -112,7 +112,7 @@
     "Turborepo",
     "Nx"
   ],
-  "tier2": [
+  "reef": [
     "Parcel",
     "Snowpack",
     "Gulp",
@@ -238,7 +238,7 @@
     "PrimeVue",
     "Naive UI"
   ],
-  "tier3": [
+  "deep": [
     "React Hook Form",
     "React Final Form",
     "Valibot",
@@ -359,7 +359,7 @@
     "SWR",
     "Relay"
   ],
-  "tier4": [
+  "abyss": [
     "Rematch",
     "Redux Form",
     "Redux Persist",
