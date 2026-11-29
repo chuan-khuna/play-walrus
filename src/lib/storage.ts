@@ -126,7 +126,7 @@ function serialize(game: SavedGame) {
     index: game.phase === "playing" ? game.index : PROMPT_COUNT - 1,
     prompts: game.prompts,
     points,
-    animal: stageFor(points).name,
+    rank: stageFor(points).name,
   };
 }
 

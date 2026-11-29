@@ -37,7 +37,7 @@ function Saved({ game }: { game: SavedGame }) {
         <time>{when(game)}</time>
       </div>
       <p className="result-line">
-        <span aria-hidden="true">{stage.glyph}</span> {stage.name}, {points}/
+        {stage.name}, {points}/
         {MAX_POINTS} points
         {!done && ` (in progress, prompt ${game.index + 1}/${PROMPT_COUNT})`}
       </p>

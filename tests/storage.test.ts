@@ -52,12 +52,12 @@ describe("storage", () => {
     expect(findUnfinished(kv, seedOf("AAAAAA"))).toBeNull();
   });
 
-  test("saves points and animal in the record", () => {
+  test("saves points and rank in the record", () => {
     const kv = fakeStorage();
     saveGame(kv, finishedGame("AAAAAA", 1000));
     const raw = JSON.parse(kv.data.get(STORAGE_KEY)!);
     expect(raw.version).toBe(1);
-    expect(raw.games[0]).toMatchObject({ seed: "AAAAAA", startedAt: 1000, points: 7, animal: "worm" });
+    expect(raw.games[0]).toMatchObject({ seed: "AAAAAA", startedAt: 1000, points: 7, rank: "Intern" });
     expect(raw.games[0].finishedAt).toBeGreaterThan(1000);
   });
 

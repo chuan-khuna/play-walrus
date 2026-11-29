@@ -65,13 +65,13 @@ Both tables are in `src/lib/scoring.ts`.
 
 Maximum is 105.
 
-| Animal | From points |
+| Rank | From points |
 | --- | --- |
-| worm | 0 |
-| garter snake | 10 |
-| boa | 30 |
-| python | 55 |
-| walrus | 80 |
+| Intern | 0 |
+| Junior Developer | 10 |
+| Mid-level Developer | 30 |
+| Senior Developer | 55 |
+| Principal Engineer | 80 |
 
 ## Game state and retry
 
@@ -82,7 +82,7 @@ Maximum is 105.
 - The player moves on with Next. After the 7th prompt it becomes Results.
 - Every attempt is recorded, with its timestamp.
 
-The share text (`src/lib/share.ts`) is a header, 7 squares (miss white, tier 1 green, tier 2 blue, tier 3 purple, tier 4 yellow), points, the animal, the seed and the link. It has no answers.
+The share text (`src/lib/share.ts`) is a header, 7 squares (miss white, tier 1 green, tier 2 blue, tier 3 purple, tier 4 yellow), points, the rank, the seed and the link. It has no answers.
 
 Keys: `Enter` submits and continues, `Tab` on an empty answer skips, `S` shares on the result screen.
 
@@ -119,13 +119,13 @@ After the 7th prompt the result card is followed by one block per prompt, in ord
         ] }
       ],
       "points": 36,
-      "animal": "boa"
+      "rank": "Mid-level Developer"
     }
   ]
 }
 ```
 
-`finishedAt` is `null` for an unfinished game, and `index` is then the current prompt. `points` and `animal` are written for readability and recomputed on read.
+`finishedAt` is `null` for an unfinished game, and `index` is then the current prompt. `points` and `rank` are written for readability and recomputed on read.
 
 - Reloading `/?seed=ABC123` resumes the unfinished game for that seed. A finished seed starts fresh.
 - It keeps the newest 50 finished games, and at most 10 unfinished ones, one per seed.

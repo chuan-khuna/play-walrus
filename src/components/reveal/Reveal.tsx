@@ -39,31 +39,28 @@ function YourAnswers({
 }) {
   return (
     <ol className="yours">
-      {prompts.map((p, i) => {
+      {prompts.map((p) => {
         const tier = promptTier(p);
         const hit = hitOf(p);
         const misses = p.attempts.filter((a) => a.outcome === "miss");
         return (
           <li key={p.slug}>
-            <p className="yours-q">
-              <span className="ps">&gt;&gt;&gt;</span>{" "}
-              {titles.get(p.slug) ?? p.slug}
-            </p>
+            <p className="yours-q">{titles.get(p.slug) ?? p.slug}</p>
             <p className="yours-a">
               {hit ? (
-                <b className={`t${tier}`}>&quot;{hit.canonical}&quot;</b>
+                <b className={`t${tier}`}>&apos;{hit.canonical}&apos;</b>
               ) : (
-                <span className="muted">{outcomeText(p)}</span>
+                <span className="muted">None</span>
               )}{" "}
               {tier > 0 ? (
                 tierNote(tier as Tier)
               ) : (
-                <span className="note t0"># miss +0</span>
+                <span className="note t0"># {outcomeText(p)}</span>
               )}
             </p>
             {misses.length > 0 && (
               <p className="yours-tried">
-                tried: <s>{misses.map((m) => m.text).join(", ")}</s>
+                # tried: <s>{misses.map((m) => m.text).join(", ")}</s>
               </p>
             )}
           </li>
@@ -130,40 +127,59 @@ export function Reveal({ prompts }: { prompts: readonly PromptRecord[] }) {
     };
   }, [slugKey]);
 
-  return (
-    <Terminal title="reveal.log" label="Reveal" nested>
-      <div className="screen reveal">
-        <p className="repl">
-          <span className="ps">&gt;&gt;&gt;</span> walrus.reveal()
-        </p>
-        {loaded.status === "loading" && (
-          <p role="status">Loading the answers...</p>
-        )}
-        {loaded.status === "failed" && (
-          <p className="error" role="alert">
-            Could not load the answers for this game.
+  if (loaded.status !== "ok") {
+    return (
+      <Terminal title="reveal.log" label="Reveal" nested>
+        <div className="screen reveal">
+          <p className="repl">
+            <span className="ps">&gt;&gt;&gt;</span> walrus.reveal()
           </p>
-        )}
-        {loaded.status === "ok" && (
-          <>
-            <h3 className="reveal-sub">Your answers</h3>
-            <YourAnswers
-              prompts={prompts}
-              titles={
-                new Map(loaded.questions.map((q) => [q.slug, q.question]))
-              }
+          {loaded.status === "loading" && (
+            <p role="status">Loading the answers...</p>
+          )}
+          {loaded.status === "failed" && (
+            <p className="error" role="alert">
+              Could not load the answers for this game.
+            </p>
+          )}
+        </div>
+      </Terminal>
+    );
+  }
+
+  const titles = new Map(loaded.questions.map((q) => [q.slug, q.question]));
+  return (
+    <>
+      <Terminal title="your_answers.log" label="Your answers" nested>
+        <div className="screen reveal">
+          <p className="repl">
+            <span className="ps">&gt;&gt;&gt;</span> walrus.answers()
+          </p>
+          <YourAnswers prompts={prompts} titles={titles} />
+          <p className="repl">
+            <span className="ps">&gt;&gt;&gt;</span>{" "}
+            <span className="cursor" aria-hidden="true" />
+          </p>
+        </div>
+      </Terminal>
+      <Terminal title="answer_sheets.log" label="Full answer sheets" nested>
+        <div className="screen reveal">
+          <p className="repl">
+            <span className="ps">&gt;&gt;&gt;</span> walrus.sheets()
+          </p>
+          {prompts.map((p) => (
+            <Sheet
+              key={p.slug}
+              prompt={p}
+              revealed={loaded.questions.find((q) => q.slug === p.slug)}
             />
-            <h3 className="reveal-sub">Full answer sheets</h3>
-            {prompts.map((p) => (
-              <Sheet
-                key={p.slug}
-                prompt={p}
-                revealed={loaded.questions.find((q) => q.slug === p.slug)}
-              />
-            ))}
-          </>
-        )}
-      </div>
-    </Terminal>
+          ))}
+          <p className="repl">
+            <span className="ps">&gt;&gt;&gt;</span>{" "}
+            <span className="cursor" aria-hidden="true" />
+          </p>
+        </div>
+      </Terminal>
+    </>
   );
 }

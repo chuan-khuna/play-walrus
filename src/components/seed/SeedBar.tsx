@@ -66,14 +66,21 @@ export function SeedBar({
     <section className="seedbar" aria-label="Game seed">
       <div className="seed-show">
         <span className="label">seed</span>
-        <output className="seed">{seed}</output>
-        <Button small onClick={copyLink}>
+        <button
+          type="button"
+          className="seed seed-button"
+          aria-label={`Copy link to seed ${seed}`}
+          onClick={copyLink}
+        >
+          {seed}
+        </button>
+        <span className="copy-status" role="status">
           {copied === "ok"
-            ? "Copied"
+            ? "link copied"
             : copied === "failed"
-              ? "Copy failed"
-              : "Copy link"}
-        </Button>
+              ? "copy failed"
+              : "click to copy link"}
+        </span>
       </div>
       <details
         className="more"

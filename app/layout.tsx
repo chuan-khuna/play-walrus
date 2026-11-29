@@ -8,7 +8,7 @@ const favicon =
 
 export const metadata: Metadata = {
   title: "Walrus",
-  description: "Walrus is the free daily trivia game for developers. Seven prompts, rarer answers score more, and your animal evolves.",
+  description: "Walrus is the free daily trivia game for developers. Seven prompts, rarer answers score more, and your rank grows from intern to principal engineer.",
   icons: { icon: favicon },
 };
 

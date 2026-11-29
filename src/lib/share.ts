@@ -11,7 +11,7 @@ export function shareText(
   return [
     "Walrus 🦭 the daily game for Python developers",
     prompts.map((p) => TIER_SQUARES[promptTier(p)]).join(""),
-    `${points}/${MAX_POINTS} points, reached ${stage.glyph} ${stage.name}`,
+    `${points}/${MAX_POINTS} points, reached ${stage.name}`,
     `Seed ${seed}`,
     url,
   ].join("\n");

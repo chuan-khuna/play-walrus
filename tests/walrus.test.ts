@@ -1,7 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import { normalize } from "../src/lib/normalize";
 import { ALPHABET, dailySeed, parseSeed, randomSeed } from "../src/lib/seed";
-import { buildAnswerIndex, checkAnswer, pickQuestions, rarerAnswers, tierOf } from "../src/lib/questions";
+import {
+  buildAnswerIndex,
+  checkAnswer,
+  pickQuestions,
+  rarerAnswers,
+  tierOf,
+} from "../src/lib/questions";
 import { MAX_POINTS, STAGES, TIER_POINTS, stageFor } from "../src/lib/scoring";
 import { badInput, parseInput, parseSlugs } from "../src/lib/api";
 import { shareText } from "../src/lib/share";
@@ -18,7 +24,16 @@ describe("seed", () => {
     expect<string | null>(parseSeed(" k7m2xq ")).toBe("K7M2XQ");
   });
   test("rejects bad length and characters", () => {
-    for (const bad of ["", "ABC12", "ABC1234", "ABC12U", "ABC12!", null, undefined, 5]) {
+    for (const bad of [
+      "",
+      "ABC12",
+      "ABC1234",
+      "ABC12U",
+      "ABC12!",
+      null,
+      undefined,
+      5,
+    ]) {
       expect(parseSeed(bad)).toBeNull();
     }
   });
@@ -38,7 +53,15 @@ describe("seed", () => {
 
 describe("pickQuestions", () => {
   test("golden: fixed seed and slugs give a fixed order", () => {
-    expect(pickQuestions("ABC123", slugs)).toEqual(["echo", "charlie", "alpha", "golf", "foxtrot", "delta", "hotel"]);
+    expect(pickQuestions("ABC123", slugs)).toEqual([
+      "echo",
+      "charlie",
+      "alpha",
+      "golf",
+      "foxtrot",
+      "delta",
+      "hotel",
+    ]);
   });
   test("ignores input order, never repeats, honours count", () => {
     const a = pickQuestions("K7M2XQ", slugs);
@@ -47,7 +70,9 @@ describe("pickQuestions", () => {
     expect(pickQuestions("K7M2XQ", slugs, 3)).toEqual(a.slice(0, 3));
   });
   test("different seeds give different games", () => {
-    expect(pickQuestions("AAAAAA", slugs)).not.toEqual(pickQuestions("BBBBBB", slugs));
+    expect(pickQuestions("AAAAAA", slugs)).not.toEqual(
+      pickQuestions("BBBBBB", slugs),
+    );
   });
   test("too few questions throws", () => {
     expect(() => pickQuestions("AAAAAA", slugs.slice(0, 3))).toThrow();
@@ -71,9 +96,19 @@ describe("answers", () => {
   });
   test("a hit carries the stored spelling, a miss carries suggestions", () => {
     const index = buildAnswerIndex(alpha);
-    expect(checkAnswer(index, "  c ++")).toEqual({ kind: "hit", tier: 2, canonical: "C++" });
-    expect(checkAnswer(index, "pyhton")).toEqual({ kind: "miss", suggestions: ["Python"] });
-    expect(checkAnswer(index, "cobol")).toEqual({ kind: "miss", suggestions: [] });
+    expect(checkAnswer(index, "  c ++")).toEqual({
+      kind: "hit",
+      tier: 2,
+      canonical: "C++",
+    });
+    expect(checkAnswer(index, "pyhton")).toEqual({
+      kind: "miss",
+      suggestions: ["Python"],
+    });
+    expect(checkAnswer(index, "cobol")).toEqual({
+      kind: "miss",
+      suggestions: [],
+    });
   });
   test("rarer answers come only from rarer tiers and replay identically", () => {
     const a = rarerAnswers("ABC123", "alpha", alpha, 2);
@@ -83,7 +118,14 @@ describe("answers", () => {
     expect(rarerAnswers("ABC123", "alpha", alpha, 4)).toEqual([]);
   });
   test("rarer answers are capped by what exists", () => {
-    expect(rarerAnswers("ABC123", "alpha", { ...alpha, deep: [], abyss: ["Zig"] }, 2)).toHaveLength(1);
+    expect(
+      rarerAnswers(
+        "ABC123",
+        "alpha",
+        { ...alpha, deep: [], abyss: ["Zig"] },
+        2,
+      ),
+    ).toHaveLength(1);
   });
 });
 
@@ -91,14 +133,23 @@ describe("api boundary", () => {
   test("input must be a string of at most 100 characters", () => {
     expect(parseInput("python")).toBe("python");
     expect(parseInput("x".repeat(100))).not.toBeNull();
-    for (const bad of ["x".repeat(101), 5, null, undefined, {}, ["a"]]) expect(parseInput(bad)).toBeNull();
+    for (const bad of ["x".repeat(101), 5, null, undefined, {}, ["a"]])
+      expect(parseInput(bad)).toBeNull();
     expect(badInput.reason).toBe("bad-input");
   });
   test("slugs must be 1 to 7 distinct known prompts", () => {
     const known = new Set(slugs);
     expect(parseSlugs(["alpha", "bravo"], known)).toEqual(["alpha", "bravo"]);
     const eight = [...slugs, "alpha"].slice(0, 8);
-    for (const bad of [[], ["nope"], ["alpha", "alpha"], eight, "alpha", null, [1]]) {
+    for (const bad of [
+      [],
+      ["nope"],
+      ["alpha", "alpha"],
+      eight,
+      "alpha",
+      null,
+      [1],
+    ]) {
       expect(parseSlugs(bad, known)).toBeNull();
     }
   });
@@ -111,16 +162,16 @@ describe("scoring", () => {
   });
   test("stage thresholds", () => {
     const expected = [
-      [0, "worm"],
-      [9, "worm"],
-      [10, "garter snake"],
-      [29, "garter snake"],
-      [30, "boa"],
-      [54, "boa"],
-      [55, "python"],
-      [79, "python"],
-      [80, "walrus"],
-      [105, "walrus"],
+      [0, "Intern"],
+      [9, "Intern"],
+      [10, "Junior Developer"],
+      [29, "Junior Developer"],
+      [30, "Mid-level Developer"],
+      [54, "Mid-level Developer"],
+      [55, "Senior Developer"],
+      [79, "Senior Developer"],
+      [80, "Principal Engineer"],
+      [105, "Principal Engineer"],
     ] as const;
     for (const [p, name] of expected) expect(stageFor(p).name).toBe(name);
     expect(STAGES.map((s) => s.minPoints)).toEqual([0, 10, 30, 55, 80]);
@@ -133,15 +184,19 @@ describe("share", () => {
     skipped: false,
     attempts: [{ outcome: "hit", text: "x", at: 0, tier, canonical: "SECRET" }],
   });
-  const miss: PromptRecord = { slug: "x", skipped: false, attempts: [{ outcome: "miss", text: "x", at: 0 }] };
+  const miss: PromptRecord = {
+    slug: "x",
+    skipped: false,
+    attempts: [{ outcome: "miss", text: "x", at: 0 }],
+  };
 
-  test("formats squares, points, animal, seed and url, with no answers", () => {
+  test("formats squares, points, rank, seed and url, with no answers", () => {
     const prompts = [miss, hit(1), hit(2), hit(3), hit(4), miss, hit(1)];
     const text = shareText("ABC123", prompts, "https://x.test/?seed=ABC123");
     const lines = text.split("\n");
     expect(lines[1]).toBe("⬜🟩🟦🟪🟨⬜🟩");
     expect(lines[2]).toContain("27/105");
-    expect(lines[2]).toContain("garter snake");
+    expect(lines[2]).toContain("Junior Developer");
     expect(lines.at(-2)).toBe("Seed ABC123");
     expect(lines.at(-1)).toBe("https://x.test/?seed=ABC123");
     expect(text).not.toContain("SECRET");

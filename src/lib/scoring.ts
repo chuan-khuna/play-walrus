@@ -31,15 +31,14 @@ export const MAX_POINTS = PROMPT_COUNT * TIER_POINTS[4];
 export interface Stage {
   readonly name: string;
   readonly minPoints: number;
-  readonly glyph: string;
 }
 
 export const STAGES: readonly Stage[] = [
-  { name: "worm", minPoints: 0, glyph: "🪱" },
-  { name: "garter snake", minPoints: 10, glyph: "🐍" },
-  { name: "boa", minPoints: 30, glyph: "🐍" },
-  { name: "python", minPoints: 55, glyph: "🐍" },
-  { name: "walrus", minPoints: 80, glyph: "🦭" },
+  { name: "Intern", minPoints: 0 },
+  { name: "Junior Developer", minPoints: 10 },
+  { name: "Mid-level Developer", minPoints: 30 },
+  { name: "Senior Developer", minPoints: 55 },
+  { name: "Principal Engineer", minPoints: 80 },
 ];
 
 export function stageFor(points: number): Stage {

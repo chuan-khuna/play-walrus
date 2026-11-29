@@ -36,7 +36,7 @@ export function Score({
           <b>{points}</b> pts
         </span>
         <div className="animal" ref={animalRef}>
-          <span aria-hidden="true">{stage.glyph}</span> {stage.name}
+          {stage.name}
         </div>
       </div>
     </div>

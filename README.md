@@ -2,7 +2,7 @@
 
 The daily trivia game for developers. Seven prompts. Rarer answers score more.
 
-Each prompt asks you to name something (a monitoring tool, a language, a protocol…). Common answers score little; rare ones score more. Your total decides your animal, from worm to walrus. No account needed. The same seed gives the same game, so you can share a link and compare.
+Each prompt asks you to name something (a monitoring tool, a language, a protocol…). Common answers score little; rare ones score more. Your total decides your rank, from Intern to Principal Engineer. No account needed. The same seed gives the same game, so you can share a link and compare.
 
 ## Inspiration
 

@@ -7,6 +7,7 @@ import { AnswerInput } from "./AnswerInput";
 import { Button } from "../ui/Button";
 import { Tag } from "../ui/Tag";
 import { Terminal } from "../ui/Terminal";
+import { usePowerMode } from "./PowerMode";
 import { Timer } from "./Timer";
 import { TierCells } from "../ui/TierCells";
 import { Reveal, tierTag } from "../reveal/Reveal";
@@ -103,6 +104,7 @@ export function Game({
   const [shareStatus, setShareStatus] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
+  const power = usePowerMode(input);
 
   const prompts: readonly PromptRecord[] =
     game.phase === "idle" ? [] : game.prompts;
@@ -258,7 +260,7 @@ export function Game({
           </p>
           <p className="lede">
             Seven prompts, one answer each. Name something and score by how rare
-            it is. Start as a worm. Finish as a walrus.
+            it is. Start as an intern. Finish as a principal engineer.
           </p>
           <div className="row">
             <Button primary kbd="Enter" onClick={begin}>
@@ -292,7 +294,11 @@ export function Game({
               prompt={titles.get(current.slug) ?? current.slug}
               value={value}
               disabled={locked}
-              onChange={setValue}
+              onChange={(v) => {
+                setValue(v);
+                power.type();
+              }}
+              combo={power.combo}
               onSkip={doSkip}
               inputRef={input}
             />
@@ -367,7 +373,7 @@ export function Game({
             <span className="ps">&gt;&gt;&gt;</span> walrus.result()
           </p>
           <div className="result-animal" ref={resultRef}>
-            {stage.glyph} {stage.name}
+            {stage.name}
           </div>
           <p className="result-line">
             {points}/{MAX_POINTS} points. Seed {seed}.
