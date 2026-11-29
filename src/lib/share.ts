@@ -1,7 +1,11 @@
 import { totalPoints, promptTier, type PromptRecord } from "./game";
 import { MAX_POINTS, TIER_SQUARES, stageFor } from "./scoring";
 
-export function shareText(seed: string, prompts: readonly PromptRecord[], url: string): string {
+export function shareText(
+  seed: string,
+  prompts: readonly PromptRecord[],
+  url: string,
+): string {
   const points = totalPoints(prompts);
   const stage = stageFor(points);
   return [

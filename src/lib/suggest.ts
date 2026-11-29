@@ -18,7 +18,11 @@ export function maxDistance(n: number): number {
 }
 
 /** Optimal string alignment distance, or `cap + 1` as soon as it must exceed `cap`. */
-export function osaDistance(a: readonly string[], b: readonly string[], cap: number): number {
+export function osaDistance(
+  a: readonly string[],
+  b: readonly string[],
+  cap: number,
+): number {
   if (Math.abs(a.length - b.length) > cap) return cap + 1;
   let older: number[] = [];
   let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -29,7 +33,8 @@ export function osaDistance(a: readonly string[], b: readonly string[], cap: num
     for (let j = 1; j <= b.length; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
       let v = Math.min(prev[j]! + 1, cur[j - 1]! + 1, prev[j - 1]! + cost);
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, older[j - 2]! + 1);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+        v = Math.min(v, older[j - 2]! + 1);
       cur[j] = v;
       if (v < rowMin) rowMin = v;
     }
@@ -43,7 +48,11 @@ export function osaDistance(a: readonly string[], b: readonly string[], cap: num
 }
 
 /** Up to three stored spellings close to `input`: nearest first, then more common tier, then alphabetical. */
-export function suggest(input: string, entries: Iterable<AnswerEntry>, limit = MAX_SUGGESTIONS): string[] {
+export function suggest(
+  input: string,
+  entries: Iterable<AnswerEntry>,
+  limit = MAX_SUGGESTIONS,
+): string[] {
   const chars = [...normalize(input)];
   const cap = maxDistance(chars.length);
   if (cap === 0) return [];
@@ -56,7 +65,11 @@ export function suggest(input: string, entries: Iterable<AnswerEntry>, limit = M
     (x, y) =>
       x.distance - y.distance ||
       x.entry.tier - y.entry.tier ||
-      (x.entry.canonical < y.entry.canonical ? -1 : x.entry.canonical > y.entry.canonical ? 1 : 0),
+      (x.entry.canonical < y.entry.canonical
+        ? -1
+        : x.entry.canonical > y.entry.canonical
+          ? 1
+          : 0),
   );
   return found.slice(0, limit).map((f) => f.entry.canonical);
 }

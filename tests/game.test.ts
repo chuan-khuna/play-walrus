@@ -3,11 +3,15 @@ import {
   attempt,
   hitOf,
   idle,
+  TIME_LIMIT_MS,
   isLocked,
   next,
+  openCurrent,
   promptTier,
+  remainingMs,
   skip,
   start,
+  timeUp,
   totalPoints,
   type Finished,
   type Game,
@@ -18,10 +22,12 @@ import { parseSeed } from "../src/lib/seed";
 const seed = parseSeed("ABC123")!;
 const slugs = ["a", "b", "c", "d", "e", "f", "g"];
 const miss = { kind: "miss" } as const;
-const hit = (tier: 1 | 2 | 3 | 4, canonical = "X") => ({ kind: "hit", tier, canonical }) as const;
+const hit = (tier: 1 | 2 | 3 | 4, canonical = "X") =>
+  ({ kind: "hit", tier, canonical }) as const;
 
 const playing = (g: Game): Playing => {
-  if (g.phase !== "playing") throw new Error(`expected playing, got ${g.phase}`);
+  if (g.phase !== "playing")
+    throw new Error(`expected playing, got ${g.phase}`);
   return g;
 };
 
@@ -104,5 +110,63 @@ describe("game", () => {
     expect(skip(s)).toBe(s);
     expect(next(s, 9)).toBe(s);
     expect(totalPoints((s as Finished).prompts)).toBe(105);
+  });
+});
+
+describe("time limit", () => {
+  const seed = parseSeed("AAAAAA")!;
+  const slugs = ["a", "b", "c", "d", "e", "f", "g"];
+
+  test("the first prompt opens at the start time and the next one opens when reached", () => {
+    let g: Game = start(seed, slugs, 1000);
+    expect((g as Playing).prompts[0]!.openedAt).toBe(1000);
+    expect((g as Playing).prompts[1]!.openedAt).toBeUndefined();
+    g = next(skip(g), 5000);
+    expect((g as Playing).prompts[1]!.openedAt).toBe(5000);
+  });
+
+  test("remainingMs counts down from the limit and stops at zero", () => {
+    const p = (start(seed, slugs, 1000) as Playing).prompts[0]!;
+    expect(remainingMs(p, 1000)).toBe(TIME_LIMIT_MS);
+    expect(remainingMs(p, 1000 + 10_000)).toBe(TIME_LIMIT_MS - 10_000);
+    expect(remainingMs(p, 1000 + TIME_LIMIT_MS + 5)).toBe(0);
+    expect(remainingMs({ slug: "x", attempts: [], skipped: false }, 1)).toBe(
+      TIME_LIMIT_MS,
+    );
+  });
+
+  test("time up locks the prompt for no points and later tries are ignored", () => {
+    let g = timeUp(start(seed, slugs, 0));
+    const p = (g as Playing).prompts[0]!;
+    expect(p.timedOut).toBe(true);
+    expect(isLocked(p)).toBe(true);
+    expect(promptTier(p)).toBe(0);
+    g = attempt(g, "Python", { kind: "hit", tier: 1, canonical: "Python" }, 1);
+    expect((g as Playing).prompts[0]!.attempts).toHaveLength(0);
+    expect(next(g, 2)).toMatchObject({ index: 1 });
+  });
+
+  test("time up does nothing once the prompt is locked", () => {
+    const g = attempt(
+      start(seed, slugs, 0),
+      "Python",
+      { kind: "hit", tier: 1, canonical: "Python" },
+      1,
+    );
+    expect(timeUp(g)).toBe(g);
+  });
+
+  test("openCurrent starts a missing clock and leaves a running one alone", () => {
+    const base = start(seed, slugs, 0) as Playing;
+    const old: Playing = {
+      ...base,
+      prompts: base.prompts.map(({ slug, attempts, skipped }) => ({
+        slug,
+        attempts,
+        skipped,
+      })),
+    };
+    expect((openCurrent(old, 77) as Playing).prompts[0]!.openedAt).toBe(77);
+    expect(openCurrent(base, 77)).toBe(base);
   });
 });

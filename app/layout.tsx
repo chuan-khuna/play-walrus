@@ -32,7 +32,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </nav>
           </header>
           {children}
-          <footer className="foot">Free. No account. Same seed, same game.</footer>
+          <footer className="foot">
+            <p>Free. No account. Same seed, same game.</p>
+            <nav aria-label="Footer">
+              <Link href="/">Play</Link>
+              <Link href="/history">History</Link>
+              <a href="https://www.playzebra.io/" rel="noopener noreferrer">
+                Inspired by Zebra
+              </a>
+            </nav>
+            <p>
+              <span className="ps">&gt;&gt;&gt;</span>Walrus := rare answers win
+            </p>
+          </footer>
         </main>
       </body>
     </html>

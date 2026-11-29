@@ -9,7 +9,7 @@ A Next.js App Router app in TypeScript. Domain logic is pure modules in `src/lib
 - `app/actions.ts` holds the Server Actions `checkAnswer` and `revealGame`.
 - `src/server/questions.ts` reads `data/` lazily and caches each question's answer index in module memory.
 - `src/lib/` is pure: `normalize`, `rng`, `seed`, `questions`, `suggest`, `scoring`, `game`, `share`, `storage`, `api`.
-- `src/components/` holds the client components: `SeedBar`, `Game`, `Reveal`, `History`.
+- `src/components/` holds the client components: grouped by feature: `ui/` (Button), `seed/` (SeedBar), `game/` (Game, Score, AnswerInput, Feedback), `reveal/` (Reveal) and `history/` (History).
 - `scripts/validate.ts` checks the data and shares `normalize` with the game.
 
 ## Data
@@ -58,10 +58,10 @@ Both tables are in `src/lib/scoring.ts`.
 | Tier | Points |
 | --- | --- |
 | miss or skip | 0 |
-| 1 common | 1 |
-| 2 uncommon | 3 |
-| 3 rare | 7 |
-| 4 legendary | 15 |
+| 1 shallows | 1 |
+| 2 reef | 3 |
+| 3 deep | 7 |
+| 4 abyss | 15 |
 
 Maximum is 105.
 
@@ -85,6 +85,15 @@ Maximum is 105.
 The share text (`src/lib/share.ts`) is a header, 7 squares (miss white, tier 1 green, tier 2 blue, tier 3 purple, tier 4 yellow), points, the animal, the seed and the link. It has no answers.
 
 Keys: `Enter` submits and continues, `Tab` on an empty answer skips, `S` shares on the result screen.
+
+## Time limit
+
+Each prompt has 30 seconds (`TIME_LIMIT_MS` in `src/lib/game.ts`). The clock starts when the prompt appears: `start` sets `openedAt` on the first prompt and `next` sets it on the one it moves to. When time runs out, `timeUp` sets `timedOut` on the prompt. A timed-out prompt scores 0 and locks like a skip, so later tries are ignored and the player moves on with Next.
+
+- `openedAt` is saved with the game, so a reload does not restart the clock. A game resumed after its time ran out times out at once.
+- The `Timer` component counts down and calls `timeUp` once. It waits while an answer is being checked, so a slow server never costs a hit that was sent in time.
+- A game saved before time limits has no `openedAt`. `openCurrent` starts the clock when it is loaded.
+- The reveal labels a timed-out prompt "time's up".
 
 ## Reveal
 

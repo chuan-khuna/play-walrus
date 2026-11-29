@@ -18,15 +18,30 @@ export interface QuestionFile {
 
 export type AnswerIndex = ReadonlyMap<string, AnswerEntry>;
 
-export type CheckHit = { readonly kind: "hit"; readonly tier: Tier; readonly canonical: string };
-export type CheckMiss = { readonly kind: "miss"; readonly suggestions: string[] };
+export type CheckHit = {
+  readonly kind: "hit";
+  readonly tier: Tier;
+  readonly canonical: string;
+};
+export type CheckMiss = {
+  readonly kind: "miss";
+  readonly suggestions: string[];
+};
 
-export function tierList(question: QuestionFile, tier: Tier): readonly string[] {
+export function tierList(
+  question: QuestionFile,
+  tier: Tier,
+): readonly string[] {
   return question[`tier${tier}`];
 }
 
-export function pickQuestions(seed: string, allSlugs: readonly string[], count = 7): string[] {
-  if (allSlugs.length < count) throw new Error(`need at least ${count} questions`);
+export function pickQuestions(
+  seed: string,
+  allSlugs: readonly string[],
+  count = 7,
+): string[] {
+  if (allSlugs.length < count)
+    throw new Error(`need at least ${count} questions`);
   const slugs = [...allSlugs].sort();
   const rng = mulberry32(xmur3(seed)());
   for (let i = 0; i < count; i++) {
@@ -53,9 +68,13 @@ export function tierOf(index: AnswerIndex, input: string): ScoredTier {
   return index.get(normalize(input))?.tier ?? 0;
 }
 
-export function checkAnswer(index: AnswerIndex, input: string): CheckHit | CheckMiss {
+export function checkAnswer(
+  index: AnswerIndex,
+  input: string,
+): CheckHit | CheckMiss {
   const entry = index.get(normalize(input));
-  if (entry) return { kind: "hit", tier: entry.tier, canonical: entry.canonical };
+  if (entry)
+    return { kind: "hit", tier: entry.tier, canonical: entry.canonical };
   return { kind: "miss", suggestions: suggest(input, index.values()) };
 }
 

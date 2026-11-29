@@ -1,18 +1,28 @@
 "use client";
 
 import Link from "next/link";
+import { Button, ButtonLink } from "../ui/Button";
+import { TierCells } from "../ui/TierCells";
 import { useEffect, useState } from "react";
-import { Reveal } from "./Reveal";
+import { Reveal } from "../reveal/Reveal";
 import { promptTier, totalPoints } from "@/lib/game";
-import { MAX_POINTS, PROMPT_COUNT, TIER_SQUARES, stageFor } from "@/lib/scoring";
+import { MAX_POINTS, PROMPT_COUNT, stageFor } from "@/lib/scoring";
 import { gameHref } from "@/lib/seed";
-import { browserStorage, clearGames, loadGames, type SavedGame } from "@/lib/storage";
+import {
+  browserStorage,
+  clearGames,
+  loadGames,
+  type SavedGame,
+} from "@/lib/storage";
 
 const gameId = (g: SavedGame) => `${g.seed}:${g.startedAt}`;
 
 function when(g: SavedGame): string {
   const at = g.phase === "finished" ? g.finishedAt : g.startedAt;
-  return new Date(at).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+  return new Date(at).toLocaleString(undefined, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
 }
 
 function Saved({ game }: { game: SavedGame }) {
@@ -27,21 +37,20 @@ function Saved({ game }: { game: SavedGame }) {
         <time>{when(game)}</time>
       </div>
       <p className="result-line">
-        <span aria-hidden="true">{stage.glyph}</span> {stage.name}, {points}/{MAX_POINTS} points
+        <span aria-hidden="true">{stage.glyph}</span> {stage.name}, {points}/
+        {MAX_POINTS} points
         {!done && ` (in progress, prompt ${game.index + 1}/${PROMPT_COUNT})`}
       </p>
-      <pre className="grid small" aria-label="Result grid">
-        {game.prompts.map((p) => TIER_SQUARES[promptTier(p)]).join("")}
-      </pre>
+      <TierCells tiers={game.prompts.map(promptTier)} label="Result grid" />
       <div className="row">
         {done && (
-          <button type="button" className="btn small" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Button small aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? "Hide answers" : "View answers"}
-          </button>
+          </Button>
         )}
-        <Link className="btn small" href={gameHref(game.seed)}>
+        <ButtonLink small href={gameHref(game.seed)}>
           {done ? "Play again" : "Resume"}
-        </Link>
+        </ButtonLink>
       </div>
       {open && done && <Reveal prompts={game.prompts} />}
     </li>
@@ -79,7 +88,8 @@ export function History() {
         {games === null && <p role="status">Loading saved games...</p>}
         {games?.length === 0 && (
           <p>
-            No saved games yet. Finish a game and it shows up here. <Link href="/">Play now</Link>.
+            No saved games yet. Finish a game and it shows up here.{" "}
+            <Link href="/">Play now</Link>.
           </p>
         )}
         {games && games.length > 0 && (
@@ -90,22 +100,29 @@ export function History() {
               ))}
             </ol>
             {confirming ? (
-              <div className="confirm" role="alertdialog" aria-label="Confirm clear history">
-                <p>Delete all {games.length} saved games from this browser? This cannot be undone.</p>
+              <div
+                className="confirm"
+                role="alertdialog"
+                aria-label="Confirm clear history"
+              >
+                <p>
+                  Delete all {games.length} saved games from this browser? This
+                  cannot be undone.
+                </p>
                 <div className="row">
-                  <button type="button" className="btn small" onClick={clear}>
+                  <Button small onClick={clear}>
                     Yes, clear history
-                  </button>
-                  <button type="button" className="btn small" onClick={() => setConfirming(false)}>
+                  </Button>
+                  <Button small onClick={() => setConfirming(false)}>
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               </div>
             ) : (
               <div className="row">
-                <button type="button" className="btn small" onClick={() => setConfirming(true)}>
+                <Button small onClick={() => setConfirming(true)}>
                   Clear history
-                </button>
+                </Button>
               </div>
             )}
           </>

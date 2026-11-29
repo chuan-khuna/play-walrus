@@ -2,30 +2,46 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { checkAnswer } from "../../app/actions";
-import { Reveal, tierTag } from "./Reveal";
+import { checkAnswer } from "../../../app/actions";
+import { AnswerInput } from "./AnswerInput";
+import { Button } from "../ui/Button";
+import { Tag } from "../ui/Tag";
+import { Timer } from "./Timer";
+import { TierCells } from "../ui/TierCells";
+import { Reveal, tierTag } from "../reveal/Reveal";
+import { Score } from "./Score";
+import { Suggestions, TriedWords, YouSaid } from "./Feedback";
 import {
   attempt,
   hitOf,
   idle,
   isLocked,
   next,
+  openCurrent,
   promptTier,
   skip,
   start,
+  timeUp,
   totalPoints,
   type Game as GameState,
   type PromptRecord,
 } from "@/lib/game";
 import { pickQuestions, type QuestionSummary } from "@/lib/questions";
-import { MAX_POINTS, PROMPT_COUNT, TIER_POINTS, TIER_SQUARES, stageFor, stageIndex } from "@/lib/scoring";
+import {
+  MAX_POINTS,
+  PROMPT_COUNT,
+  TIER_POINTS,
+  stageFor,
+  stageIndex,
+} from "@/lib/scoring";
 import { gameHref, randomSeed, type Seed } from "@/lib/seed";
 import { shareText } from "@/lib/share";
 import { browserStorage, findUnfinished, saveGame } from "@/lib/storage";
 
 type Miss = { readonly text: string; readonly suggestions: readonly string[] };
 
-const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reducedMotion = () =>
+  matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function useCountUp(to: number): number {
   const [shown, setShown] = useState(to);
@@ -66,9 +82,18 @@ function useBounce(trigger: number) {
   return ref;
 }
 
-export function Game({ seed, questions }: { seed: Seed; questions: readonly QuestionSummary[] }) {
+export function Game({
+  seed,
+  questions,
+}: {
+  seed: Seed;
+  questions: readonly QuestionSummary[];
+}) {
   const router = useRouter();
-  const titles = useMemo(() => new Map(questions.map((q) => [q.slug, q.question])), [questions]);
+  const titles = useMemo(
+    () => new Map(questions.map((q) => [q.slug, q.question])),
+    [questions],
+  );
   const [game, setGame] = useState<GameState>(idle);
   const [value, setValue] = useState("");
   const [miss, setMiss] = useState<Miss | null>(null);
@@ -78,7 +103,8 @@ export function Game({ seed, questions }: { seed: Seed; questions: readonly Ques
   const input = useRef<HTMLInputElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
 
-  const prompts: readonly PromptRecord[] = game.phase === "idle" ? [] : game.prompts;
+  const prompts: readonly PromptRecord[] =
+    game.phase === "idle" ? [] : game.prompts;
   const points = totalPoints(prompts);
   const stageIdx = stageIndex(points);
   const stage = stageFor(points);
@@ -101,6 +127,10 @@ export function Game({ seed, questions }: { seed: Seed; questions: readonly Ques
   }, [game]);
 
   useEffect(() => {
+    if (index >= 0) setGame((g) => openCurrent(g, Date.now()));
+  }, [index]);
+
+  useEffect(() => {
     if (index < 0) return;
     if (locked) nextButton.current?.focus();
     else input.current?.focus();
@@ -109,8 +139,18 @@ export function Game({ seed, questions }: { seed: Seed; questions: readonly Ques
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (game.phase === "idle" && e.key === "Enter" && e.target === document.body) begin();
-      if (finished && (e.key === "s" || e.key === "S") && !(e.target instanceof HTMLInputElement)) void share();
+      if (
+        game.phase === "idle" &&
+        e.key === "Enter" &&
+        e.target === document.body
+      )
+        begin();
+      if (
+        finished &&
+        (e.key === "s" || e.key === "S") &&
+        !(e.target instanceof HTMLInputElement)
+      )
+        void share();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -141,7 +181,14 @@ export function Game({ seed, questions }: { seed: Seed; questions: readonly Ques
       if (result.kind === "error") {
         setProblem("Could not check that answer. Try again.");
       } else if (result.kind === "hit") {
-        setGame((g) => attempt(g, text, { kind: "hit", tier: result.tier, canonical: result.canonical }, Date.now()));
+        setGame((g) =>
+          attempt(
+            g,
+            text,
+            { kind: "hit", tier: result.tier, canonical: result.canonical },
+            Date.now(),
+          ),
+        );
         setMiss(null);
         setValue("");
       } else {
@@ -167,6 +214,11 @@ export function Game({ seed, questions }: { seed: Seed; questions: readonly Ques
     setGame((g) => next(g, Date.now()));
   }
 
+  function expire() {
+    setMiss(null);
+    setGame((g) => timeUp(g));
+  }
+
   function doSkip() {
     if (locked || checking) return;
     setMiss(null);
@@ -175,7 +227,11 @@ export function Game({ seed, questions }: { seed: Seed; questions: readonly Ques
 
   async function share() {
     if (!finished) return;
-    const text = shareText(seed, finished.prompts, `${location.origin}${gameHref(seed)}`);
+    const text = shareText(
+      seed,
+      finished.prompts,
+      `${location.origin}${gameHref(seed)}`,
+    );
     try {
       await navigator.clipboard.writeText(text);
       setShareStatus("Copied. Paste it in your group chat.");
@@ -185,7 +241,9 @@ export function Game({ seed, questions }: { seed: Seed; questions: readonly Ques
   }
 
   const hit = current ? hitOf(current) : undefined;
-  const tried = current ? current.attempts.filter((a) => a.outcome === "miss").map((a) => a.text) : [];
+  const tried = current
+    ? current.attempts.filter((a) => a.outcome === "miss").map((a) => a.text)
+    : [];
 
   return (
     <section className="window" aria-label="Game" data-stage={stageIdx}>
@@ -207,108 +265,93 @@ export function Game({ seed, questions }: { seed: Seed; questions: readonly Ques
             <span className="ps">&gt;&gt;&gt;</span> walrus.play()
           </p>
           <p className="lede">
-            Seven prompts, one answer each. Name something and score by how rare it is. Start as a worm. Finish as a walrus.
+            Seven prompts, one answer each. Name something and score by how rare
+            it is. Start as a worm. Finish as a walrus.
           </p>
           <div className="row">
-            <button type="button" className="btn primary" onClick={begin}>
-              Play <kbd>Enter</kbd>
-            </button>
+            <Button primary kbd="Enter" onClick={begin}>
+              Play
+            </Button>
           </div>
         </div>
       )}
 
       {game.phase === "playing" && current && (
         <div className="screen">
-          <div className="hud">
-            <div
-              className="progress"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={PROMPT_COUNT}
-              aria-valuenow={game.index + (locked ? 1 : 0)}
-              aria-label="Prompt progress"
-            >
-              {Array.from({ length: PROMPT_COUNT }, (_, i) => (
-                <i key={i} className={i < game.index + (locked ? 1 : 0) ? "done" : i === game.index ? "cur" : undefined} />
-              ))}
-            </div>
-            <div className="stats">
-              <span className="prompt-count">
-                {game.index + 1} / {PROMPT_COUNT}
-              </span>
-              <span className="points">
-                <b>{shownPoints}</b> pts
-              </span>
-              <div className="animal" ref={animalRef}>
-                <span aria-hidden="true">{stage.glyph}</span> {stage.name}
-              </div>
-            </div>
-          </div>
+          <Score
+            index={game.index}
+            locked={locked}
+            tiers={prompts.map(promptTier)}
+            points={shownPoints}
+            stage={stage}
+            animalRef={animalRef}
+          />
+
+          <Timer
+            key={game.index}
+            prompt={current}
+            locked={locked}
+            hold={checking}
+            onExpire={expire}
+          />
 
           <form autoComplete="off" onSubmit={onSubmit}>
-            <label htmlFor="answer" className="prompt">
-              <span className="ps">&gt;&gt;&gt;</span> {titles.get(current.slug) ?? current.slug}
-            </label>
-            <input
-              id="answer"
-              ref={input}
+            <AnswerInput
+              prompt={titles.get(current.slug) ?? current.slug}
               value={value}
               disabled={locked}
-              onChange={(e) => setValue(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Tab" && !e.shiftKey && value === "") {
-                  e.preventDefault();
-                  doSkip();
-                }
-              }}
-              maxLength={100}
-              spellCheck={false}
-              autoCapitalize="off"
-              autoComplete="off"
-              placeholder="type an answer"
+              onChange={setValue}
+              onSkip={doSkip}
+              inputRef={input}
             />
             <div className="row">
-              <button className="btn primary" type="submit" disabled={locked || checking}>
-                Submit <kbd>Enter</kbd>
-              </button>
-              <button className="btn" type="button" disabled={locked || checking} onClick={doSkip}>
-                Skip <kbd>Tab</kbd>
-              </button>
+              <Button
+                primary
+                type="submit"
+                kbd="Enter"
+                disabled={locked || checking}
+              >
+                Submit
+              </Button>
+              <Button kbd="Tab" disabled={locked || checking} onClick={doSkip}>
+                Skip
+              </Button>
             </div>
           </form>
 
           <div className="feedback" aria-live="polite">
             {hit ? (
               <>
-                {tierTag(hit.tier)} <b className="gain">+{TIER_POINTS[hit.tier]}</b>
-                <p>
-                  You said <b>{hit.canonical}</b>.
-                </p>
+                <YouSaid
+                  word={hit.canonical}
+                  meta={
+                    <>
+                      {tierTag(hit.tier)}{" "}
+                      <b className="gain">+{TIER_POINTS[hit.tier]}</b>
+                    </>
+                  }
+                />
+              </>
+            ) : current.timedOut ? (
+              <>
+                <Tag>time&apos;s up</Tag>
+                <p>You ran out of time on this one.</p>
               </>
             ) : current.skipped ? (
               <>
-                <span className="tag t0">skipped</span>
+                <Tag>skipped</Tag>
                 <p>You skipped this one.</p>
               </>
             ) : miss ? (
               <>
-                <span className="tag t0">not in our list</span>
-                <p>&quot;{miss.text}&quot; is not in our list. Try again or skip.</p>
-                {miss.suggestions.length > 0 && (
-                  <>
-                    <p className="rarer-title">did you mean</p>
-                    <div className="row suggestions">
-                      {miss.suggestions.map((s) => (
-                        <button key={s} type="button" className="btn small" disabled={checking} onClick={() => void submit(s)}>
-                          {s}
-                        </button>
-                      ))}
-                    </div>
-                  </>
-                )}
+                <Suggestions
+                  words={miss.suggestions}
+                  disabled={checking}
+                  onPick={(w) => void submit(w)}
+                />
               </>
             ) : null}
-            {!hit && !current.skipped && tried.length > 0 && <p className="tried">Tried: {tried.join(", ")}</p>}
+            {!hit && !current.skipped && <TriedWords words={tried} />}
             {problem && (
               <p className="error" role="alert">
                 {problem}
@@ -318,9 +361,9 @@ export function Game({ seed, questions }: { seed: Seed; questions: readonly Ques
 
           {locked && (
             <div className="row">
-              <button type="button" className="btn primary" ref={nextButton} onClick={advance}>
-                {game.index + 1 >= PROMPT_COUNT ? "Results" : "Next"} <kbd>Enter</kbd>
-              </button>
+              <Button primary ref={nextButton} kbd="Enter" onClick={advance}>
+                {game.index + 1 >= PROMPT_COUNT ? "Results" : "Next"}
+              </Button>
             </div>
           )}
         </div>
@@ -337,16 +380,17 @@ export function Game({ seed, questions }: { seed: Seed; questions: readonly Ques
           <p className="result-line">
             {points}/{MAX_POINTS} points. Seed {seed}.
           </p>
-          <pre className="grid" aria-label="Result grid">
-            {finished.prompts.map((p) => TIER_SQUARES[promptTier(p)]).join("")}
-          </pre>
+          <TierCells
+            tiers={finished.prompts.map(promptTier)}
+            label="Result grid"
+          />
           <div className="row">
-            <button type="button" className="btn primary" onClick={() => void share()}>
-              Share <kbd>S</kbd>
-            </button>
-            <button type="button" className="btn" onClick={() => router.push(gameHref(randomSeed()))}>
+            <Button primary kbd="S" onClick={() => void share()}>
+              Share
+            </Button>
+            <Button onClick={() => router.push(gameHref(randomSeed()))}>
               Play another
-            </button>
+            </Button>
           </div>
           <p className="status" aria-live="polite">
             {shareStatus}

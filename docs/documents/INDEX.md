@@ -1,1 +1,2 @@
 - Walrus game design — Next.js layout, server-side answers, seed and scoring tables, retry and suggestion rules, saved-game record, and how to run, test and build the game
+- Walrus colour palette — the dark hydrangea palette: base surfaces, five accents (pink, green, cyan, magenta, pale blue-white), tier and animal colour scales, and the rules for using them

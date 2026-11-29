@@ -1,13 +1,29 @@
 "use client";
 
+import { Button } from "../ui/Button";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { dailySeed, gameHref, parseSeed, randomSeed, utcDate, type Seed } from "@/lib/seed";
+import {
+  dailySeed,
+  gameHref,
+  parseSeed,
+  randomSeed,
+  utcDate,
+  type Seed,
+} from "@/lib/seed";
 
-export function SeedBar({ seed, invalid }: { seed: Seed; invalid: string | null }) {
+export function SeedBar({
+  seed,
+  invalid,
+}: {
+  seed: Seed;
+  invalid: string | null;
+}) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(
-    invalid === null ? null : `"${invalid}" is not a valid seed, so here is today's game.`,
+    invalid === null
+      ? null
+      : `"${invalid}" is not a valid seed, so here is today's game.`,
   );
   const [copied, setCopied] = useState<"idle" | "ok" | "failed">("idle");
   const [open, setOpen] = useState(invalid !== null);
@@ -35,7 +51,9 @@ export function SeedBar({ seed, invalid }: { seed: Seed; invalid: string | null 
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(`${location.origin}${gameHref(seed)}`);
+      await navigator.clipboard.writeText(
+        `${location.origin}${gameHref(seed)}`,
+      );
       setCopied("ok");
     } catch {
       setCopied("failed");
@@ -49,11 +67,19 @@ export function SeedBar({ seed, invalid }: { seed: Seed; invalid: string | null 
       <div className="seed-show">
         <span className="label">seed</span>
         <output className="seed">{seed}</output>
-        <button type="button" className="btn small" onClick={copyLink}>
-          {copied === "ok" ? "Copied" : copied === "failed" ? "Copy failed" : "Copy link"}
-        </button>
+        <Button small onClick={copyLink}>
+          {copied === "ok"
+            ? "Copied"
+            : copied === "failed"
+              ? "Copy failed"
+              : "Copy link"}
+        </Button>
       </div>
-      <details className="more" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <details
+        className="more"
+        open={open}
+        onToggle={(e) => setOpen(e.currentTarget.open)}
+      >
         <summary>Change game</summary>
         <form className="seed-form" autoComplete="off" onSubmit={onSubmit}>
           <label htmlFor="seed-input" className="label">
@@ -68,20 +94,25 @@ export function SeedBar({ seed, invalid }: { seed: Seed; invalid: string | null 
             placeholder="ABC123"
             aria-describedby="seed-error"
           />
-          <button className="btn small" type="submit">
+          <Button small type="submit">
             Load
-          </button>
+          </Button>
         </form>
-        <p id="seed-error" className="error" role="alert" hidden={error === null}>
+        <p
+          id="seed-error"
+          className="error"
+          role="alert"
+          hidden={error === null}
+        >
           {error}
         </p>
         <div className="seed-actions">
-          <button type="button" className="btn small" onClick={() => go(dailySeed(utcDate()))}>
+          <Button small onClick={() => go(dailySeed(utcDate()))}>
             Today&apos;s game
-          </button>
-          <button type="button" className="btn small" onClick={() => go(randomSeed())}>
+          </Button>
+          <Button small onClick={() => go(randomSeed())}>
             New random game
-          </button>
+          </Button>
         </div>
       </details>
     </section>

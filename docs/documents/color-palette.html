@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walrus colour palette</title>
+<link rel="stylesheet" href="../shared/globals.css">
+<script src="../shared/doc.js"></script>
+<style>
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+  .sw { border: 1px solid color-mix(in oklch, currentColor 25%, transparent); border-radius: 6px; overflow: hidden; }
+  .sw i { display: block; height: 64px; }
+  .sw span { display: block; padding: 8px 10px; font-size: 0.8rem; line-height: 1.4; }
+  .sw b { display: block; font-size: 0.9rem; }
+  .sw code { font-size: 0.75rem; }
+  .scale { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 12px 0; border-radius: 6px; overflow: hidden; }
+  .scale i { display: block; padding: 18px 8px; text-align: center; font: 600 0.8rem/1.2 ui-monospace, monospace; color: oklch(22% 0.012 80); font-style: normal; }
+</style>
+</head>
+<body data-doc-name="Colour palette">
+<main class="doc">
+<header class="doc-head">
+  <h1>Walrus colour palette</h1>
+  <p class="byline">A muted hydrangea palette on a dark violet-grey base. All values are <code>oklch()</code> and live as CSS variables in <code>app/globals.css</code>.</p>
+</header>
+
+<h2>Idea</h2>
+<p>The page is a dark terminal. Five muted hues sit on one base: pink, green, cyan, magenta and a pale blue-white. They share a similar lightness, so any one of them reads on the dark base and carries dark text. Chroma stays low, so the page stays calm. Magenta is the only hue with a higher chroma, so the middle-rare answers stand out.</p>
+
+<h2>Base</h2>
+<p>Surfaces and text. The base hue is 290 (violet), a little away from the accents so the accents do not blend in.</p>
+<div class="swatches">
+  <div class="sw"><i style="background: oklch(19% 0.02 290)"></i><span><b>Background</b><code>oklch(19% 0.02 290)</code><br>Page and window. <code>--cream</code></span></div>
+  <div class="sw"><i style="background: oklch(22% 0.02 290)"></i><span><b>Grid line</b><code>oklch(22% 0.02 290)</code><br>Page grid. <code>--grid</code></span></div>
+  <div class="sw"><i style="background: oklch(24% 0.025 290)"></i><span><b>Panel</b><code>oklch(24% 0.025 290)</code><br>Cards, input, title bar. <code>--white</code></span></div>
+  <div class="sw"><i style="background: oklch(50% 0.04 295)"></i><span><b>Border</b><code>oklch(50% 0.04 295)</code><br>Borders and shadows. <code>--line</code></span></div>
+  <div class="sw"><i style="background: oklch(93% 0.02 235)"></i><span><b>Text</b><code>oklch(93% 0.02 235)</code><br>Body text. <code>--ink</code></span></div>
+  <div class="sw"><i style="background: oklch(22% 0.012 80)"></i><span><b>Text on colour</b><code>oklch(22% 0.012 80)</code><br>Text on any accent chip. <code>--term-dark</code></span></div>
+</div>
+
+<h2>Accents</h2>
+<p>The five hues. Each has one job, so the colour tells the player what they are looking at.</p>
+<div class="swatches">
+  <div class="sw"><i style="background: oklch(80% 0.08 5)"></i><span><b>Pink</b><code>oklch(80% 0.08 5)</code><br>Start and trouble: worm, errors, confirm box. <code>--worm</code></span></div>
+  <div class="sw"><i style="background: oklch(80% 0.08 150)"></i><span><b>Green</b><code>oklch(80% 0.08 150)</code><br>Common: garter snake, tier 1, correct attempt. <code>--garter</code></span></div>
+  <div class="sw"><i style="background: oklch(80% 0.07 200)"></i><span><b>Cyan</b><code>oklch(80% 0.07 200)</code><br>Active: boa, tier 2. Prompt and focus ring use a lighter cyan, <code>oklch(78% 0.09 200)</code>. <code>--boa</code></span></div>
+  <div class="sw"><i style="background: oklch(72% 0.11 330)"></i><span><b>Magenta</b><code>oklch(72% 0.11 330)</code><br>Rare: python, tier 3. <code>--python</code></span></div>
+  <div class="sw"><i style="background: oklch(94% 0.02 235)"></i><span><b>Pale blue-white</b><code>oklch(94% 0.02 235)</code><br>Top: walrus, tier 4, the player's hit, seed. <code>--walrus</code></span></div>
+</div>
+
+<h2>Tiers</h2>
+<p>The tier scale rises in lightness and rarity: green, cyan, magenta, then pale blue-white for the rarest. The squares in the share text are emoji and keep their own colours.</p>
+<div class="scale">
+  <i style="background: oklch(80% 0.08 150)">1 shallows<br>+1</i>
+  <i style="background: oklch(80% 0.07 200)">2 reef<br>+3</i>
+  <i style="background: oklch(72% 0.11 330)">3 deep<br>+7</i>
+  <i style="background: oklch(94% 0.02 235)">4 abyss<br>+15</i>
+</div>
+
+<h2>Animals</h2>
+<p>The animal chip takes the colour of the current stage. It starts pink and ends pale blue-white.</p>
+<div class="scale">
+  <i style="background: oklch(80% 0.08 5)">worm<br>0</i>
+  <i style="background: oklch(80% 0.08 150)">garter snake<br>10</i>
+  <i style="background: oklch(80% 0.07 200)">boa<br>30</i>
+  <i style="background: oklch(72% 0.11 330)">python<br>55</i>
+  <i style="background: oklch(94% 0.02 235)">walrus<br>80</i>
+</div>
+
+<h2>Rules</h2>
+<ul>
+  <li>Write every colour in <code>oklch()</code>. Derive soft shades with <code>color-mix(in oklch, …)</code>.</li>
+  <li>Put dark text (<code>--term-dark</code>) on every accent fill. Put pale text (<code>--ink</code>) on the base.</li>
+  <li>Keep chroma at or below 0.11. Raise it only for magenta. </li>
+  <li>Use one accent for one meaning. Do not use green for errors or pink for success.</li>
+  <li>Change a colour in the CSS variables only. Components read the variables.</li>
+</ul>
+</main>
+</body>
+</html>

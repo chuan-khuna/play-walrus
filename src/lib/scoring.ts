@@ -2,9 +2,27 @@ export type Tier = 1 | 2 | 3 | 4;
 export type ScoredTier = 0 | Tier;
 
 export const TIERS: readonly Tier[] = [1, 2, 3, 4];
-export const TIER_POINTS: Record<ScoredTier, number> = { 0: 0, 1: 1, 2: 3, 3: 7, 4: 15 };
-export const TIER_LABELS: Record<ScoredTier, string> = { 0: "miss", 1: "common", 2: "uncommon", 3: "rare", 4: "legendary" };
-export const TIER_SQUARES: Record<ScoredTier, string> = { 0: "⬜", 1: "🟩", 2: "🟦", 3: "🟪", 4: "🟨" };
+export const TIER_POINTS: Record<ScoredTier, number> = {
+  0: 0,
+  1: 1,
+  2: 3,
+  3: 7,
+  4: 15,
+};
+export const TIER_LABELS: Record<ScoredTier, string> = {
+  0: "miss",
+  1: "shallows",
+  2: "reef",
+  3: "deep",
+  4: "abyss",
+};
+export const TIER_SQUARES: Record<ScoredTier, string> = {
+  0: "⬜",
+  1: "🟩",
+  2: "🟦",
+  3: "🟪",
+  4: "🟨",
+};
 export const PROMPT_COUNT = 7;
 export const MAX_POINTS = PROMPT_COUNT * TIER_POINTS[4];
 

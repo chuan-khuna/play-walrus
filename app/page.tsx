@@ -1,5 +1,5 @@
-import { Game } from "@/components/Game";
-import { SeedBar } from "@/components/SeedBar";
+import { Game } from "@/components/game/Game";
+import { SeedBar } from "@/components/seed/SeedBar";
 import { dailySeed, parseSeed, utcDate } from "@/lib/seed";
 import { listQuestions } from "@/server/questions";
 

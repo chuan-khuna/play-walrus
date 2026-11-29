@@ -10,7 +10,9 @@ const CONFUSABLE: Record<string, string> = { O: "0", I: "1", L: "1" };
 /** Returns the canonical seed, or null when the input is not a valid seed. */
 export function parseSeed(input: unknown): Seed | null {
   if (typeof input !== "string") return null;
-  const seed = [...input.trim().toUpperCase()].map((c) => CONFUSABLE[c] ?? c).join("");
+  const seed = [...input.trim().toUpperCase()]
+    .map((c) => CONFUSABLE[c] ?? c)
+    .join("");
   if (seed.length !== SEED_LENGTH) return null;
   for (const c of seed) if (!ALPHABET.includes(c)) return null;
   return seed as Seed;
@@ -36,7 +38,8 @@ export function utcDate(now: Date = new Date()): string {
 
 export function randomSeed(random: () => number = Math.random): Seed {
   let out = "";
-  for (let i = 0; i < SEED_LENGTH; i++) out += ALPHABET[Math.floor(random() * 32)];
+  for (let i = 0; i < SEED_LENGTH; i++)
+    out += ALPHABET[Math.floor(random() * 32)];
   return out as Seed;
 }
 
