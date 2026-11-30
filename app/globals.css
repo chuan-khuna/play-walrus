@@ -342,15 +342,7 @@ h1 a {
 .yours-a .note { flex: none; }
 .yours-q { font-weight: 700; }
 
-/* Power mode: combo badge and a rainbow caret. */
 .answer-wrap { position: relative; }
-.combo { position: absolute; right: 10px; top: -14px; z-index: 2; padding: 0 8px; font: italic 700 1rem/1.6 var(--serif); color: var(--term-dark); background: var(--boa); border: var(--b); animation: pop 0.12s ease-out; }
-.combo[data-power="true"] { background: var(--python); transform: scale(1.2); }
-@keyframes pop { from { transform: scale(1.4); } }
-#answer[data-power="on"] { animation: caret 0.5s linear infinite; }
-@keyframes caret {
-  0% { caret-color: var(--worm); } 25% { caret-color: var(--garter); } 50% { caret-color: var(--boa); } 75% { caret-color: var(--python); } 100% { caret-color: var(--worm); }
-}
 
 /* The seed is a button that copies the game link. */
 .seed-button { cursor: pointer; transition: transform 0.06s, box-shadow 0.06s; box-shadow: 3px 3px 0 var(--line-soft); }

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { SeedButton } from "@/components/seed/SeedButton";
 import { Tag } from "@/components/ui/Tag";
 import { Terminal } from "@/components/ui/Terminal";
-import { usePowerMode } from "@/components/game/PowerMode";
+import { useNinjaCursor } from "@/components/game/NinjaCursor";
 import { Timer } from "@/components/game/Timer";
 import { TierCells } from "@/components/ui/TierCells";
 import { Reveal, tierTag } from "@/components/reveal/Reveal";
@@ -105,7 +105,7 @@ export function Game({
   const [shareStatus, setShareStatus] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
-  const power = usePowerMode(input);
+  const ninja = useNinjaCursor(input);
 
   const prompts: readonly PromptRecord[] =
     game.phase === "idle" ? [] : game.prompts;
@@ -297,9 +297,8 @@ export function Game({
               disabled={locked}
               onChange={(v) => {
                 setValue(v);
-                power.type();
+                ninja.type();
               }}
-              combo={power.combo}
               onSkip={doSkip}
               inputRef={input}
             />
