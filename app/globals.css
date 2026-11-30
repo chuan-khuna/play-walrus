@@ -1,3 +1,6 @@
+@font-face { font-family: "Ioskeley Mono"; src: url("/fonts/IoskeleyMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Ioskeley Mono"; src: url("/fonts/IoskeleyMono-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Ioskeley Mono"; src: url("/fonts/IoskeleyMono-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   --cream: oklch(97.5% 0.012 85);
   --ink: oklch(22% 0.012 80);
@@ -18,8 +21,9 @@
   --accent: var(--worm);
   --b: 1.5px solid var(--line);
   --shadow: 3px 3px 0 var(--line-soft);
-  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --serif: "IBM Plex Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --mono: "Ioskeley Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: var(--font-geist-sans), system-ui, sans-serif;
+  --serif: var(--font-geist-serif-regular), Georgia, serif;
 }
 * { box-sizing: border-box; }
 body {
